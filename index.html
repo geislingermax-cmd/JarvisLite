@@ -351,15 +351,14 @@ async function sendMessage(){
  $("sendBtn").disabled=true;
 
  try{
-  const messages=[
-   {role:"system",content:SYSTEM},
-   {role:"system",content:"User's saved memory:\n"+($("notes").value||"No saved personal notes.")},
-   ...history.slice(0,-1).slice(-10).map(m=>({
-    role:m.role==="assistant"?"assistant":"user",
-    content:m.content
-   })),
-   {role:"user",content:text}
-  ];
+const messages = [
+    {
+        role: "system",
+        content: "You are ARISTOTLE, an intelligent personal AI assistant. You are sophisticated, calm, precise, and helpful. Address the user as Sir."
+    },
+    ...history.slice(0, -1),
+    { role: "user", content: text }
+];
 
   const result=await engine.chat.completions.create({
    messages,
