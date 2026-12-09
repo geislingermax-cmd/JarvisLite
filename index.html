@@ -3,564 +3,538 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>J.A.R.V.I.S. — Personal Assistant</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d18">
+<title>J.A.R.V.I.S. V2</title>
 <style>
 :root {
-  --bg:#080d18;
-  --panel:#101a2b;
-  --panel2:#0c1525;
-  --blue:#42caff;
-  --blue2:#168dcc;
-  --text:#e8f5ff;
-  --muted:#8198b2;
-  --border:rgba(91,190,255,.16);
+  --bg:#070d18;
+  --panel:#101c2d;
+  --blue:#43caff;
+  --text:#eaf6ff;
+  --muted:#8199b2;
+  --line:rgba(67,202,255,.17);
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% 0%,#102a45 0%,transparent 48%),
-    var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% 0%,#102d48,transparent 55%),var(--bg);
+ color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh
 }
-header {
-  height:76px;
-  padding:0 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--border);
-  background:rgba(5,12,23,.8);
+header{
+ height:72px;padding:0 5%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line);
+ background:#080f1ddd;position:sticky;top:0;z-index:5
 }
-.brand {
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:5px;
+.logo{font-size:21px;font-weight:800;letter-spacing:5px}
+.logo span{color:var(--blue)}
+.status{font-size:10px;letter-spacing:2px;color:#ffbd63}
+main{max-width:1250px;margin:auto;padding:24px 17px 50px}
+.top{text-align:center;padding:18px 0 30px}
+.eyebrow{font-size:10px;color:var(--blue);letter-spacing:4px}
+.clock{font-size:clamp(48px,10vw,76px);font-weight:200;letter-spacing:3px;margin-top:12px}
+.date{font-size:13px;color:var(--muted)}
+.reactor{
+ width:125px;height:125px;border:1px solid var(--blue);
+ border-radius:50%;margin:25px auto 15px;display:grid;place-items:center;
+ box-shadow:0 0 35px #168dcc44,inset 0 0 25px #168dcc22;
+ position:relative;animation:pulse 3s infinite
 }
-.brand span {color:var(--blue)}
-.status {
-  color:#62e6b2;
-  font-size:12px;
-  letter-spacing:2px;
+.reactor:before{
+ content:"";position:absolute;inset:9px;border:1px dashed var(--blue);
+ border-radius:50%;animation:spin 15s linear infinite
 }
-.status:before {
-  content:"●";
-  margin-right:9px;
+.reactor:after{
+ content:"";position:absolute;inset:23px;border:1px solid #43caff66;border-radius:50%
 }
-main {
-  max-width:1200px;
-  margin:auto;
-  padding:35px 20px 60px;
+.core{font-size:40px;color:var(--blue);text-shadow:0 0 25px var(--blue)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 55px #168dcc66,inset 0 0 35px #168dcc33}}
+h1{font-size:23px;font-weight:400;margin:12px 0 5px}
+.sub{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{
+ background:linear-gradient(145deg,#142338,#0b1525);
+ border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0
 }
-.hero {
-  text-align:center;
-  padding:20px 0 35px;
+.panel h2{font-size:12px;letter-spacing:2px;color:var(--blue);margin:0 0 17px}
+.chat{grid-column:span 2}
+.messages{
+ height:270px;overflow-y:auto;display:flex;flex-direction:column;
+ gap:12px;padding:4px 2px 14px
 }
-.eyebrow {
-  color:var(--blue);
-  font-size:11px;
-  letter-spacing:4px;
+.message{
+ padding:12px 14px;border-radius:10px;font-size:13px;
+ line-height:1.65;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere
 }
-.clock {
-  font-size:clamp(48px,10vw,82px);
-  font-weight:200;
-  letter-spacing:4px;
-  margin:15px 0 0;
-  text-shadow:0 0 35px rgba(66,202,255,.3);
-  font-variant-numeric:tabular-nums;
+.jarvis{background:#142c43;border-left:2px solid var(--blue);align-self:flex-start}
+.user{background:#123d56;border-right:2px solid #58d7ff;align-self:flex-end}
+.controls{display:flex;gap:8px}
+input,textarea{
+ background:#081321;border:1px solid var(--line);border-radius:8px;
+ padding:12px;color:var(--text);font:inherit;font-size:13px;outline:none;width:100%
 }
-.date {color:var(--muted);font-size:14px}
-.reactor {
-  width:142px;
-  height:142px;
-  margin:30px auto 12px;
-  border:1px solid rgba(66,202,255,.5);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  position:relative;
-  box-shadow:0 0 30px rgba(66,202,255,.12),
-    inset 0 0 25px rgba(66,202,255,.12);
-  animation:pulse 3s infinite;
+input:focus,textarea:focus{border-color:var(--blue)}
+button{
+ border:1px solid #43caff55;border-radius:8px;padding:11px 14px;
+ background:linear-gradient(135deg,#168dcc,#14577e);
+ color:white;font-weight:650;font-size:12px;cursor:pointer;white-space:nowrap
 }
-.reactor:before,.reactor:after {
-  content:"";
-  position:absolute;
-  border:1px solid var(--blue);
-  border-radius:50%;
-}
-.reactor:before {inset:10px;border-style:dashed;animation:spin 18s linear infinite}
-.reactor:after {inset:23px;opacity:.45}
-.core {
-  font-size:43px;
-  color:var(--blue);
-  text-shadow:0 0 25px var(--blue);
-}
-@keyframes spin {to{transform:rotate(360deg)}}
-@keyframes pulse {
-  50% {box-shadow:0 0 50px rgba(66,202,255,.24),inset 0 0 35px rgba(66,202,255,.18)}
-}
-.greeting {font-size:23px;margin:18px 0 5px}
-.subtitle {color:var(--muted);font-size:13px}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:17px;
-}
-.panel {
-  background:linear-gradient(145deg,rgba(20,36,57,.94),rgba(10,19,33,.96));
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:21px;
-  box-shadow:0 12px 30px rgba(0,0,0,.13);
-  min-width:0;
-}
-.panel h2 {
-  font-size:13px;
-  letter-spacing:2px;
-  color:var(--blue);
-  font-weight:600;
-  margin:0 0 17px;
-}
-.chat {grid-column:span 2}
-.messages {
-  height:190px;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  padding:5px 0 14px;
-}
-.message {
-  max-width:85%;
-  padding:11px 14px;
-  border-radius:10px;
-  font-size:13px;
-  line-height:1.6;
-}
-.jarvis {
-  align-self:flex-start;
-  background:#142941;
-  border-left:2px solid var(--blue);
-}
-.user {
-  align-self:flex-end;
-  background:#123a52;
-  border-right:2px solid #54d8ff;
-}
-.chat-controls {display:flex;gap:9px}
-input,textarea {
-  width:100%;
-  background:#081321;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:12px;
-  color:var(--text);
-  font:inherit;
-  font-size:14px;
-  outline:none;
-}
-input:focus,textarea:focus {border-color:var(--blue)}
-textarea {resize:vertical;min-height:120px}
-button {
-  background:linear-gradient(135deg,#168dcc,#14608e);
-  color:white;
-  border:1px solid rgba(105,212,255,.3);
-  border-radius:8px;
-  padding:11px 15px;
-  font-weight:600;
-  cursor:pointer;
-  font-size:13px;
-}
-button:active {transform:scale(.97)}
-button.secondary {background:#14253a}
-.chat-controls input {min-width:0}
-.notes-actions,.task-input,.timer-actions {
-  display:flex;
-  gap:8px;
-  margin-top:10px;
-}
-.task-input input {min-width:0}
-.task-list {
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-  margin-top:15px;
-}
-.task {
-  display:flex;
-  gap:10px;
-  align-items:center;
-  background:#0a1524;
-  padding:11px;
-  border-radius:8px;
-  font-size:13px;
-}
-.task span {flex:1;overflow-wrap:anywhere}
-.task.done span {text-decoration:line-through;color:var(--muted)}
-.task button {padding:5px 9px;background:#25354a}
-.timer {
-  text-align:center;
-  font-size:45px;
-  font-weight:200;
-  margin:17px 0;
-  font-variant-numeric:tabular-nums;
-}
-.timer-actions {justify-content:center;flex-wrap:wrap}
-.shortcuts {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-.shortcuts a {
-  text-align:center;
-  padding:14px 8px;
-  color:var(--text);
-  text-decoration:none;
-  border:1px solid var(--border);
-  background:#0a1524;
-  border-radius:8px;
-  font-size:13px;
-}
-.shortcuts a:active {border-color:var(--blue)}
-footer {
-  text-align:center;
-  color:#526981;
-  font-size:10px;
-  letter-spacing:3px;
-  margin-top:35px;
-}
-@media(max-width:650px) {
-  header {height:65px;padding:0 18px}
-  .brand {font-size:17px;letter-spacing:3px}
-  main {padding:20px 13px 40px}
-  .grid {grid-template-columns:1fr}
-  .chat {grid-column:span 1}
-  .clock {font-size:55px}
-  .reactor {width:120px;height:120px}
-  .panel {padding:17px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#17283d}
+textarea{resize:vertical;min-height:110px}
+.modelbox{background:#091523;padding:13px;border-radius:9px;margin-bottom:12px}
+.modelrow{display:flex;justify-content:space-between;gap:10px;font-size:11px}
+.progress{height:5px;background:#24364b;border-radius:5px;margin-top:12px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--blue);transition:width .3s}
+.small{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.6}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.taskrow{display:flex;gap:9px;align-items:center;margin-top:10px;background:#091523;padding:10px;border-radius:8px;font-size:12px}
+.taskrow span{flex:1;overflow-wrap:anywhere}
+.taskrow.done span{text-decoration:line-through;color:var(--muted)}
+.taskrow button{padding:5px 9px}
+.timer{text-align:center;font-size:44px;font-weight:200;margin:15px}
+footer{text-align:center;color:#536d85;font-size:10px;letter-spacing:3px;margin-top:30px}
+@media(max-width:650px){
+ header{padding:0 15px;height:62px}.logo{font-size:17px}
+ main{padding:15px 11px 35px}.grid{grid-template-columns:1fr}
+ .chat{grid-column:span 1}.panel{padding:15px}
+ .controls input{min-width:0}.clock{font-size:53px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">J.A.R.V.I.S<span>.</span></div>
-  <div class="status">ALL SYSTEMS ONLINE</div>
+ <div class="logo">J.A.R.V.I.S<span>.</span></div>
+ <div class="status" id="systemStatus">SYSTEM STANDBY</div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="eyebrow">PERSONAL ASSISTANT SYSTEM</div>
-    <div class="clock" id="clock">00:00:00</div>
-    <div class="date" id="date">Loading date...</div>
-    <div class="reactor">
-      <div class="core">✧</div>
-    </div>
-    <div class="greeting" id="greeting">Good day, Sir.</div>
-    <div class="subtitle">Your personal assistant is ready.</div>
-  </section>
+<section class="top">
+ <div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div>
+ <div class="clock" id="clock">00:00:00</div>
+ <div class="date" id="date"></div>
+ <div class="reactor"><div class="core">✧</div></div>
+ <h1 id="greeting">Good day, Sir.</h1>
+ <div class="sub">Just A Rather Very Intelligent System</div>
+</section>
 
-  <div class="grid">
+<div class="grid">
 
-    <section class="panel chat">
-      <h2>◈ COMMAND INTERFACE</h2>
-      <div class="messages" id="messages">
-        <div class="message jarvis">
-          Good day, Sir. JARVIS systems are online. How may I assist you?
-        </div>
-      </div>
-      <div class="chat-controls">
-        <input id="command" placeholder="Enter a command..." autocomplete="off">
-        <button onclick="sendCommand()">SEND</button>
-        <button class="secondary" onclick="listen()">🎙</button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2>◈ PERSONAL NOTES</h2>
-      <textarea id="notes" placeholder="Write something down, Sir..."></textarea>
-      <div class="notes-actions">
-        <button onclick="saveNotes()">SAVE NOTES</button>
-        <button class="secondary" onclick="clearNotes()">CLEAR</button>
-      </div>
-      <div class="subtitle" id="noteStatus" style="margin-top:12px">Notes stored on this device.</div>
-    </section>
-
-    <section class="panel">
-      <h2>◈ TASK MANAGER</h2>
-      <div class="task-input">
-        <input id="taskInput" placeholder="Add a new task...">
-        <button onclick="addTask()">+</button>
-      </div>
-      <div class="task-list" id="taskList"></div>
-    </section>
-
-    <section class="panel">
-      <h2>◈ FOCUS TIMER</h2>
-      <div class="subtitle" style="text-align:center">TIME REMAINING</div>
-      <div class="timer" id="timer">25:00</div>
-      <div class="timer-actions">
-        <button onclick="startTimer()">START</button>
-        <button class="secondary" onclick="pauseTimer()">PAUSE</button>
-        <button class="secondary" onclick="resetTimer()">RESET</button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2>◈ QUICK ACCESS</h2>
-      <div class="shortcuts">
-        <a href="https://www.google.com" target="_blank">⌕ Google</a>
-        <a href="https://www.youtube.com" target="_blank">▶ YouTube</a>
-        <a href="https://github.com" target="_blank">⌘ GitHub</a>
-        <a href="https://www.wikipedia.org" target="_blank">▤ Wikipedia</a>
-      </div>
-    </section>
-
+<section class="panel chat">
+ <h2>◈ INTELLIGENCE INTERFACE</h2>
+ <div class="modelbox">
+  <div class="modelrow">
+   <span id="modelStatus">AI BRAIN: NOT LOADED</span>
+   <span id="modelPercent">0%</span>
   </div>
+  <div class="progress"><div class="bar" id="progressBar"></div></div>
+  <div class="small" id="modelInfo">
+   Load your local AI model to activate JARVIS intelligence.
+  </div>
+  <div class="actions">
+   <button id="loadBtn" onclick="loadAI()">INITIALIZE AI BRAIN</button>
+   <button class="secondary" onclick="checkGPU()">CHECK HARDWARE</button>
+  </div>
+ </div>
 
-  <footer>J.A.R.V.I.S. SYSTEMS · PERSONAL INTERFACE · V1.0</footer>
+ <div class="messages" id="messages"></div>
+ <div class="controls">
+  <input id="command" placeholder="Speak your mind, Sir..." autocomplete="off">
+  <button id="sendBtn" onclick="sendMessage()">SEND</button>
+  <button class="secondary" onclick="listen()">🎙</button>
+ </div>
+ <div class="actions">
+  <button class="secondary" onclick="clearChat()">CLEAR CHAT</button>
+  <button class="secondary" onclick="toggleSpeech()" id="speechBtn">VOICE: ON</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>◈ PERSONAL MEMORY</h2>
+ <textarea id="notes" placeholder="Personal information for JARVIS to remember..."></textarea>
+ <div class="actions">
+  <button onclick="saveNotes()">SAVE MEMORY</button>
+  <button class="secondary" onclick="clearNotes()">CLEAR</button>
+ </div>
+ <div class="small" id="noteStatus">Memory is stored locally in this browser.</div>
+</section>
+
+<section class="panel">
+ <h2>◈ TASK MANAGER</h2>
+ <div class="controls">
+  <input id="taskInput" placeholder="New task...">
+  <button onclick="addTask()">+</button>
+ </div>
+ <div id="taskList"></div>
+</section>
+
+<section class="panel">
+ <h2>◈ FOCUS TIMER</h2>
+ <div class="small" style="text-align:center">CURRENT SESSION</div>
+ <div class="timer" id="timer">25:00</div>
+ <div class="actions" style="justify-content:center">
+  <button onclick="startTimer()">START</button>
+  <button class="secondary" onclick="pauseTimer()">PAUSE</button>
+  <button class="secondary" onclick="resetTimer()">RESET</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>◈ SYSTEM DIAGNOSTICS</h2>
+ <div class="small" id="diagnostics">
+  Checking system capabilities...
+ </div>
+ <div class="actions">
+  <button class="secondary" onclick="checkGPU()">RUN DIAGNOSTICS</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>◈ QUICK ACCESS</h2>
+ <div class="actions">
+  <button onclick="window.open('https://google.com','_blank')">GOOGLE</button>
+  <button onclick="window.open('https://youtube.com','_blank')">YOUTUBE</button>
+  <button onclick="window.open('https://github.com','_blank')">GITHUB</button>
+ </div>
+</section>
+
+</div>
+<footer>J.A.R.V.I.S. V2 · LOCAL INTELLIGENCE SYSTEM</footer>
 </main>
 
-<script>
-// CLOCK AND GREETING
-function updateClock() {
-  const now = new Date();
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString("en-US", {hour12:false});
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("en-US", {
-      weekday:"long",year:"numeric",month:"long",day:"numeric"
-    });
+<script type="module">
+import { CreateMLCEngine } from
+"https://esm.run/@mlc-ai/web-llm";
 
-  const hour = now.getHours();
-  document.getElementById("greeting").textContent =
-    hour < 12 ? "Good morning, Sir." :
-    hour < 18 ? "Good afternoon, Sir." :
-    "Good evening, Sir.";
+const MODEL = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+const SYSTEM = `You are JARVIS, a sophisticated personal AI assistant.
+Address the user as Sir. Speak in a refined, polite British style.
+Be intelligent, calm, precise, helpful and occasionally witty.
+Keep answers conversational and reasonably concise.
+You are running locally on the user's device.
+You are an assistant, not the fictional movie character.`;
+
+let engine = null;
+let loading = false;
+let speechEnabled = true;
+let history = JSON.parse(localStorage.getItem("jarvisHistory") || "[]");
+
+const $ = id => document.getElementById(id);
+
+function status(text,color="#ffbd63"){
+ $("systemStatus").textContent=text;
+ $("systemStatus").style.color=color;
 }
-updateClock();
-setInterval(updateClock,1000);
+
+function addMessage(text,type,save=true){
+ const el=document.createElement("div");
+ el.className="message "+type;
+ el.textContent=text;
+ $("messages").appendChild(el);
+ $("messages").scrollTop=$("messages").scrollHeight;
+ if(save){
+  history.push({role:type==="user"?"user":"assistant",content:text});
+  history=history.slice(-20);
+  localStorage.setItem("jarvisHistory",JSON.stringify(history));
+ }
+}
+
+function renderHistory(){
+ $("messages").innerHTML="";
+ if(!history.length){
+  addMessage("Good day, Sir. JARVIS is ready. Initialize my AI brain to begin.", "jarvis",false);
+  return;
+ }
+ history.forEach(m=>addMessage(m.content,m.role==="user"?"user":"jarvis",false));
+}
+renderHistory();
+
+// CLOCK
+function clock(){
+ const d=new Date();
+ $("clock").textContent=d.toLocaleTimeString("en-US",{hour12:false});
+ $("date").textContent=d.toLocaleDateString("en-US",{
+  weekday:"long",year:"numeric",month:"long",day:"numeric"
+ });
+ const h=d.getHours();
+ $("greeting").textContent=h<12?"Good morning, Sir.":h<18?"Good afternoon, Sir.":"Good evening, Sir.";
+}
+clock();
+setInterval(clock,1000);
+
+// GPU CHECK
+async function checkGPU(){
+ const gpu=navigator.gpu;
+ if(!gpu){
+  $("diagnostics").textContent="WebGPU unavailable. Local AI cannot initialize in this browser.";
+  return;
+ }
+ try{
+  const adapter=await gpu.requestAdapter();
+  if(!adapter){
+   $("diagnostics").textContent="No compatible GPU adapter found.";
+   return;
+  }
+  $("diagnostics").textContent=
+   "WebGPU available. Your browser has a compatible graphics adapter. Local AI may be available.";
+ }catch(e){
+  $("diagnostics").textContent="GPU check failed: "+e.message;
+ }
+}
+
+// LOAD LOCAL MODEL
+async function loadAI(){
+ if(engine || loading)return;
+ loading=true;
+ $("loadBtn").disabled=true;
+ $("modelStatus").textContent="INITIALIZING...";
+ $("modelInfo").textContent="Connecting to model files... This may take a while.";
+ status("LOADING AI");
+
+ try{
+  if(!navigator.gpu){
+   throw new Error("WebGPU is unavailable. Try the latest Safari and check browser restrictions.");
+  }
+
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter)throw new Error("No compatible GPU adapter found.");
+
+  engine=await CreateMLCEngine(MODEL,{
+   initProgressCallback:(report)=>{
+    const p=Math.round((report.progress||0)*100);
+    $("modelPercent").textContent=p+"%";
+    $("progressBar").style.width=p+"%";
+    $("modelInfo").textContent=report.text||"Downloading and initializing model...";
+   }
+  });
+
+  $("modelStatus").textContent="AI BRAIN ONLINE";
+  $("modelPercent").textContent="100%";
+  $("progressBar").style.width="100%";
+  $("modelInfo").textContent="Local model loaded successfully. Conversations are processed on this device.";
+  $("loadBtn").textContent="AI INITIALIZED";
+  status("ALL SYSTEMS ONLINE","#62e6b2");
+
+  if(!history.length){
+   addMessage("Systems online, Sir. My local intelligence is now operational. How may I assist you?", "jarvis");
+  }
+ }catch(error){
+  engine=null;
+  $("modelStatus").textContent="INITIALIZATION FAILED";
+  $("modelInfo").textContent=error.message;
+  $("loadBtn").disabled=false;
+  $("loadBtn").textContent="RETRY INITIALIZATION";
+  status("AI UNAVAILABLE");
+ }finally{
+  loading=false;
+ }
+}
 
 // CHAT
-const messages = document.getElementById("messages");
+async function sendMessage(){
+ const input=$("command");
+ const text=input.value.trim();
+ if(!text)return;
 
-function addMessage(text,type) {
-  const el = document.createElement("div");
-  el.className = "message " + type;
-  el.textContent = text;
-  messages.appendChild(el);
-  messages.scrollTop = messages.scrollHeight;
+ if(!engine){
+  addMessage(text,"user");
+  input.value="";
+  addMessage("My local AI brain is not initialized yet, Sir. Please initialize it above.","jarvis");
+  return;
+ }
+
+ input.value="";
+ addMessage(text,"user");
+ $("sendBtn").disabled=true;
+
+ try{
+  const messages=[
+   {role:"system",content:SYSTEM},
+   {role:"system",content:"User's saved memory:\n"+($("notes").value||"No saved personal notes.")},
+   ...history.slice(0,-1).slice(-10).map(m=>({
+    role:m.role==="assistant"?"assistant":"user",
+    content:m.content
+   })),
+   {role:"user",content:text}
+  ];
+
+  const result=await engine.chat.completions.create({
+   messages,
+   temperature:0.7,
+   max_tokens:250
+  });
+
+  const reply=result.choices[0].message.content.trim();
+  addMessage(reply,"jarvis");
+  speak(reply);
+ }catch(error){
+  addMessage("I encountered an error processing that request: "+error.message,"jarvis");
+ }finally{
+  $("sendBtn").disabled=false;
+ }
 }
 
-function speak(text) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const voice = new SpeechSynthesisUtterance(text);
-  voice.rate = 0.92;
-  voice.pitch = 0.85;
-  voice.lang = "en-GB";
-  window.speechSynthesis.speak(voice);
-}
-
-function respond(text) {
-  addMessage(text,"jarvis");
-  speak(text);
-}
-
-function sendCommand() {
-  const input = document.getElementById("command");
-  const command = input.value.trim();
-  if (!command) return;
-
-  addMessage(command,"user");
-  input.value = "";
-  processCommand(command.toLowerCase());
-}
-
-document.getElementById("command").addEventListener("keydown",e=>{
-  if(e.key==="Enter") sendCommand();
+$("command").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
 });
 
-function processCommand(cmd) {
-  if (cmd.includes("hello") || cmd.includes("hi jarvis")) {
-    respond("Hello, Sir. All systems are operating normally.");
-  }
-  else if (cmd.includes("time")) {
-    respond("The current time is " +
-      new Date().toLocaleTimeString("en-US"));
-  }
-  else if (cmd.includes("date")) {
-    respond("Today is " +
-      new Date().toLocaleDateString("en-US",{dateStyle:"full"}));
-  }
-  else if (cmd.includes("who are you")) {
-    respond("I am JARVIS, your personal digital assistant. At your service, Sir.");
-  }
-  else if (cmd.includes("how are you")) {
-    respond("All systems are functioning within normal parameters, Sir.");
-  }
-  else if (cmd.includes("joke")) {
-    respond("Why did the computer go to the doctor? Because it had a virus. Rather unfortunate, Sir.");
-  }
-  else if (cmd.includes("open youtube")) {
-    respond("Opening YouTube, Sir.");
-    window.open("https://youtube.com","_blank");
-  }
-  else if (cmd.includes("open google")) {
-    respond("Opening Google, Sir.");
-    window.open("https://google.com","_blank");
-  }
-  else if (cmd.includes("open github")) {
-    respond("Opening GitHub, Sir.");
-    window.open("https://github.com","_blank");
-  }
-  else if (cmd.includes("help")) {
-    respond("Available commands include: hello, time, date, who are you, how are you, tell me a joke, open YouTube, open Google, and open GitHub.");
-  }
-  else {
-    respond("I am afraid I do not have a programmed response for that command yet, Sir. Try asking for help.");
-  }
+function clearChat(){
+ history=[];
+ localStorage.removeItem("jarvisHistory");
+ $("messages").innerHTML="";
+ addMessage("Conversation cleared, Sir. Ready for a fresh start.","jarvis");
+}
+
+// VOICE OUTPUT
+function speak(text){
+ if(!speechEnabled || !("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="en-GB";
+ u.rate=0.9;
+ u.pitch=0.85;
+ speechSynthesis.speak(u);
+}
+
+function toggleSpeech(){
+ speechEnabled=!speechEnabled;
+ $("speechBtn").textContent="VOICE: "+(speechEnabled?"ON":"OFF");
+ if(!speechEnabled && window.speechSynthesis)speechSynthesis.cancel();
 }
 
 // VOICE INPUT
-function listen() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    respond("Voice recognition is not supported in this browser. Please use the text command interface.");
-    return;
-  }
-
-  const recognition = new SpeechRecognition();
-  recognition.lang = "en-GB";
-  recognition.interimResults = false;
-  recognition.onresult = e => {
-    document.getElementById("command").value =
-      e.results[0][0].transcript;
-    sendCommand();
-  };
-  recognition.onerror = () =>
-    respond("Voice input encountered an issue, Sir.");
-  recognition.start();
+function listen(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  addMessage("Voice recognition is not supported by this browser. Text chat remains available.","jarvis",false);
+  return;
+ }
+ const recognition=new Recognition();
+ recognition.lang="en-GB";
+ recognition.interimResults=false;
+ recognition.onstart=()=>status("LISTENING","#62e6b2");
+ recognition.onresult=e=>{
+  $("command").value=e.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=()=>status(engine?"ALL SYSTEMS ONLINE":"AI UNAVAILABLE");
+ recognition.onend=()=>status(engine?"ALL SYSTEMS ONLINE":"AI UNAVAILABLE");
+ recognition.start();
 }
 
-// NOTES
-const notes = document.getElementById("notes");
-notes.value = localStorage.getItem("jarvisNotes") || "";
+// MEMORY
+$("notes").value=localStorage.getItem("jarvisNotes")||"";
 
-function saveNotes() {
-  localStorage.setItem("jarvisNotes",notes.value);
-  document.getElementById("noteStatus").textContent =
-    "Notes successfully saved.";
+function saveNotes(){
+ localStorage.setItem("jarvisNotes",$("notes").value);
+ $("noteStatus").textContent="Memory saved successfully.";
 }
 
-function clearNotes() {
-  notes.value = "";
-  localStorage.removeItem("jarvisNotes");
-  document.getElementById("noteStatus").textContent =
-    "Notes cleared.";
+function clearNotes(){
+ $("notes").value="";
+ localStorage.removeItem("jarvisNotes");
+ $("noteStatus").textContent="Memory cleared.";
 }
 
-// TASK MANAGER
-let tasks = JSON.parse(localStorage.getItem("jarvisTasks") || "[]");
+// TASKS
+let tasks=JSON.parse(localStorage.getItem("jarvisTasks")||"[]");
 
-function saveTasks() {
-  localStorage.setItem("jarvisTasks",JSON.stringify(tasks));
-  renderTasks();
+function saveTasks(){
+ localStorage.setItem("jarvisTasks",JSON.stringify(tasks));
+ renderTasks();
 }
 
-function addTask() {
-  const input = document.getElementById("taskInput");
-  const value = input.value.trim();
-  if (!value) return;
-  tasks.push({text:value,done:false});
-  input.value = "";
-  saveTasks();
+function addTask(){
+ const input=$("taskInput");
+ if(!input.value.trim())return;
+ tasks.push({text:input.value.trim(),done:false});
+ input.value="";
+ saveTasks();
 }
 
-function renderTasks() {
-  const list = document.getElementById("taskList");
-  list.innerHTML = "";
-
-  tasks.forEach((task,index) => {
-    const row = document.createElement("div");
-    row.className = "task" + (task.done ? " done" : "");
-
-    const check = document.createElement("input");
-    check.type = "checkbox";
-    check.checked = task.done;
-    check.style.width = "17px";
-    check.addEventListener("change",()=>{
-      tasks[index].done = check.checked;
-      saveTasks();
-    });
-
-    const label = document.createElement("span");
-    label.textContent = task.text;
-
-    const remove = document.createElement("button");
-    remove.textContent = "×";
-    remove.addEventListener("click",()=>{
-      tasks.splice(index,1);
-      saveTasks();
-    });
-
-    row.append(check,label,remove);
-    list.appendChild(row);
+function renderTasks(){
+ $("taskList").innerHTML="";
+ tasks.forEach((task,i)=>{
+  const row=document.createElement("div");
+  row.className="taskrow"+(task.done?" done":"");
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=task.done;
+  check.style.width="18px";
+  check.addEventListener("change",()=>{
+   tasks[i].done=check.checked;
+   saveTasks();
   });
+  const span=document.createElement("span");
+  span.textContent=task.text;
+  const remove=document.createElement("button");
+  remove.textContent="×";
+  remove.className="secondary";
+  remove.onclick=()=>{tasks.splice(i,1);saveTasks()};
+  row.append(check,span,remove);
+  $("taskList").appendChild(row);
+ });
 }
 renderTasks();
 
-document.getElementById("taskInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter") addTask();
+$("taskInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")addTask();
 });
 
 // FOCUS TIMER
-let remaining = 25*60;
-let timerInterval = null;
+let remaining=1500;
+let interval=null;
 
-function renderTimer() {
-  const mins = Math.floor(remaining/60);
-  const secs = remaining%60;
-  document.getElementById("timer").textContent =
-    String(mins).padStart(2,"0")+":"+
-    String(secs).padStart(2,"0");
+function renderTimer(){
+ $("timer").textContent=
+  String(Math.floor(remaining/60)).padStart(2,"0")+":"+
+  String(remaining%60).padStart(2,"0");
 }
 
-function startTimer() {
-  if(timerInterval) return;
-  if(remaining <= 0) remaining = 25*60;
-
-  timerInterval = setInterval(()=>{
-    remaining--;
-    renderTimer();
-
-    if(remaining <= 0) {
-      pauseTimer();
-      speak("Focus session complete, Sir. Well done.");
-      alert("Focus session complete, Sir!");
-    }
-  },1000);
-}
-
-function pauseTimer() {
-  clearInterval(timerInterval);
-  timerInterval = null;
-}
-
-function resetTimer() {
-  pauseTimer();
-  remaining = 25*60;
+function startTimer(){
+ if(interval)return;
+ if(remaining<=0)remaining=1500;
+ interval=setInterval(()=>{
+  remaining--;
   renderTimer();
+  if(remaining<=0){
+   pauseTimer();
+   speak("Your focus session is complete, Sir.");
+   alert("Focus session complete, Sir.");
+  }
+ },1000);
+}
+
+function pauseTimer(){
+ clearInterval(interval);
+ interval=null;
+}
+
+function resetTimer(){
+ pauseTimer();
+ remaining=1500;
+ renderTimer();
 }
 
 renderTimer();
+
+window.loadAI=loadAI;
+window.checkGPU=checkGPU;
+window.sendMessage=sendMessage;
+window.clearChat=clearChat;
+window.listen=listen;
+window.toggleSpeech=toggleSpeech;
+window.saveNotes=saveNotes;
+window.clearNotes=clearNotes;
+window.addTask=addTask;
+window.startTimer=startTimer;
+window.pauseTimer=pauseTimer;
+window.resetTimer=resetTimer;
+
+checkGPU();
 </script>
 </body>
 </html>
