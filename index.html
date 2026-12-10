@@ -2,505 +2,430 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050a12">
-<title>J.A.R.V.I.S.</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&display=swap">
+<title>Jarvis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@200;300;400&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
-:root{--a:#00d9ff;--bg:#050a12;--line:color-mix(in srgb,var(--a) 30%,transparent);--glass:rgba(7,18,32,.6);--dim:#7fa8b8}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#3fd0e6;--bg:#06080b;--panel:#0c1016;--ink:#d6ecf2;--dim:#5d6e78;--line:rgba(255,255,255,.08);
+--sans:'Exo 2',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:radial-gradient(ellipse at 50% -10%,#0d2540,var(--bg) 65%);color:#d6f5ff;font:17px/1.45 Rajdhani,system-ui,sans-serif;overflow:hidden}
-#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
-#app{position:relative;z-index:1;height:100vh;height:100dvh;display:grid;grid-template-columns:300px 1fr;gap:12px;padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:14px}
-.fx .glass{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-#side{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:16px}
-.p h3,#modal h3{font:600 11px Orbitron,sans-serif;letter-spacing:.18em;color:var(--a);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-#clk{font:700 32px Orbitron,sans-serif;text-shadow:0 0 14px var(--a)}
-#dt,.dim{color:var(--dim)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px}dt{color:var(--dim)}dd{text-align:right}
-ul{list-style:none;font-size:15px}
-li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
-input,textarea,select{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;color:inherit;font:inherit;padding:8px 10px;width:100%;outline:none}
-input:focus,textarea:focus,select:focus,.b:focus-visible{border-color:var(--a);box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 35%,transparent)}
-#notes{height:120px;resize:vertical}
-.b{background:transparent;border:1px solid var(--a);color:var(--a);border-radius:8px;padding:6px 12px;font:600 11px Orbitron,sans-serif;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-.b:hover,.b.on{background:var(--a);color:var(--bg)}.b:disabled{opacity:.4;cursor:default}
-.x{background:none;border:0;color:#f66;cursor:pointer;font-size:18px;line-height:1}
-main{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
-header{display:flex;align-items:center;gap:12px;padding:10px 14px;flex-wrap:wrap}
-h1{font:700 20px Orbitron,sans-serif;letter-spacing:.2em;color:var(--a);text-shadow:0 0 12px var(--a)}
-small,#stat{font-size:13px;color:var(--dim);letter-spacing:.08em}
-.bar{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-#convSel{width:auto;max-width:150px;padding:5px 8px;font-size:14px}
-.reactor{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--a);position:relative;box-shadow:0 0 14px var(--a),inset 0 0 12px var(--a)}
-.reactor::before{content:"";position:absolute;inset:7px;border:2px dashed var(--a);border-radius:50%}
-.reactor::after{content:"";position:absolute;inset:16px;background:var(--a);border-radius:50%;box-shadow:0 0 14px var(--a)}
-.anim .reactor::before{animation:spin 8s linear infinite}
-.anim.busy .reactor::after{animation:pulse .7s ease-in-out infinite alternate}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{opacity:.3;transform:scale(.65)}}
-#chat{flex:1;min-height:0;overflow:auto;padding:8px 16px}
-.m{width:fit-content;max-width:min(780px,94%);padding:8px 14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
-.m::before{content:attr(data-who);display:block;font:600 10px Orbitron,sans-serif;letter-spacing:.2em;color:var(--a)}
-.c{white-space:pre-wrap}
-.m.u{margin-left:auto;background:color-mix(in srgb,var(--a) 13%,transparent)}
-.m.err{border-color:#f55}
-pre{background:#02070d;padding:10px;border-radius:8px;overflow:auto;font:14px ui-monospace,Menlo,monospace}
-code{font:14px ui-monospace,Menlo,monospace;color:var(--a)}
-.dots i{display:inline-block;width:7px;height:7px;margin:5px 3px;border-radius:50%;background:var(--a);animation:bl 1s infinite alternate}
-.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
-@keyframes bl{to{opacity:.15}}
-#form{display:flex;gap:8px;padding:10px;align-items:flex-end}
-#inp{resize:none;max-height:140px;font-size:16px}
-#form .b{padding:11px 14px}
-#modal{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
-#modal .box{width:min(480px,100%);max-height:100%;overflow:auto;padding:18px;background:#06101c;display:flex;flex-direction:column;gap:8px}
-label{font-size:13px;color:var(--dim)}
-.warn{font-size:14px;color:#ffb347;border:1px solid #ffb34766;border-radius:8px;padding:8px}
-.hide{display:none!important}
-@media(min-width:861px){#pbtn{display:none}}
-@media(max-width:860px){
- #app{grid-template-columns:1fr}
- #side{position:fixed;z-index:5;top:0;bottom:0;left:0;width:min(330px,88vw);border-radius:0 14px 14px 0;transform:translateX(-105%);transition:transform .25s;background:rgba(5,12,22,.97);padding-top:calc(14px + env(safe-area-inset-top))}
- #side.open{transform:none}.sub{display:none}
-}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.55 var(--sans);overflow:hidden;
+background-image:radial-gradient(ellipse 70% 22% at 50% 0,rgba(255,176,80,.10),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.55) 100%)}
+/* the desk lamp from the reference */
+.lamp{position:fixed;top:0;left:50%;width:min(46vw,560px);height:3px;transform:translateX(-50%);background:#e9f1f5;border-radius:0 0 3px 3px;box-shadow:0 0 30px 6px rgba(255,190,100,.35),0 0 90px 20px rgba(255,170,70,.12)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+main{position:fixed;inset:0 0 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px;padding-top:env(safe-area-inset-top,0)}
+.orbwrap{position:relative;width:clamp(190px,30vmin,290px);aspect-ratio:1;border-radius:50%}
+#orb{width:100%;height:100%;display:block}
+#label{position:absolute;inset:0;display:grid;place-items:center;font-weight:300;font-size:clamp(11px,1.5vmin,14px);letter-spacing:.38em;padding-left:.38em;text-shadow:0 0 14px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.9);pointer-events:none}
+#clock{margin-top:26px;font:200 clamp(26px,4.4vmin,40px)/1 var(--mono);letter-spacing:.12em;padding-left:.12em}
+#date{margin-top:8px;font:200 10px var(--mono);letter-spacing:.2em;color:var(--dim)}
+#reply{margin-top:28px;width:min(640px,100%);max-height:26vh;overflow:auto;text-align:center;color:#b9d2db;font-size:15px;
+-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent);padding-bottom:14px;scrollbar-width:none}
+#reply:empty{display:none}
+.err{color:#ff8f8f}
+pre{white-space:pre-wrap;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:12px var(--mono);margin:6px 0}
+code{font:.9em var(--mono);color:var(--accent)}
+b{font-weight:400;color:#fff}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 16px calc(10px + env(safe-area-inset-bottom,0));display:flex;flex-direction:column;align-items:center;gap:14px}
+.bar{display:flex;align-items:center;width:min(620px,100%);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 20px;background:rgba(12,16,22,.6);backdrop-filter:blur(8px);transition:border-color .2s}
+.bar:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+#in{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:300 15px var(--sans);padding:10px 0;outline:0}
+#in::placeholder{color:var(--dim)}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--dim);transition:color .15s,background .15s}
+.ib:hover{color:var(--accent);background:rgba(255,255,255,.05)}
+.ib.on{color:var(--accent)}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.task{align-self:stretch;display:flex;justify-content:space-between;font:200 10px var(--mono);letter-spacing:.08em;color:var(--dim)}
+.task i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;box-shadow:0 0 8px var(--accent);vertical-align:1px}
+#toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);font:12px var(--mono);color:var(--accent);opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;width:90%}
+#toast.show{opacity:1}
+/* drawer */
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(450px,100vw);background:rgba(10,13,18,.94);backdrop-filter:blur(14px);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;z-index:5}
+#panel.open{transform:none}
+.tabs{display:flex;gap:4px;padding:14px 16px 0;border-bottom:1px solid var(--line)}
+.tabs button{padding:8px 14px 12px;color:var(--dim);border-bottom:1px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.tabs .x{margin-left:auto;font-size:22px;line-height:1;padding:4px 10px 10px}
+.pane{display:none;flex:1;overflow:auto;padding:18px 20px 30px}
+.pane.on{display:block}
+.msg{margin:0 0 16px}
+.msg small{display:block;font:200 10px var(--mono);letter-spacing:.1em;color:var(--dim);margin-bottom:3px}
+.msg.user div{color:var(--dim)}
+.empty{color:var(--dim);font-size:13px}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:13px;margin-bottom:5px}
+.f small{display:block;color:var(--dim);font-size:12px;margin-top:4px}
+.f.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.f.row label{margin:0}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:300 14px var(--sans);padding:9px 11px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:0}
+textarea{min-height:110px;resize:vertical}
+select option{background:#0c1016}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=color]{width:44px;height:30px;border:1px solid var(--line);background:none;border-radius:6px;padding:2px}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.btn{border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-size:13px;color:var(--ink);transition:border-color .15s,color .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.main{border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.view{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;min-height:150px;display:grid;place-items:center;margin-bottom:12px}
+.view video,.view img{width:100%;max-height:300px;object-fit:contain;display:none}
+.view span{color:var(--dim);font-size:13px;padding:30px;text-align:center}
+#out{border-top:1px solid var(--line);margin-top:6px;padding-top:16px;font-size:14.5px}
+@media(max-width:520px){main{inset:0 0 130px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
-<div id="app">
- <aside id="side" class="glass">
-  <section class="p" id="clkP"><h3>Local time</h3><div id="clk"></div><div id="dt"></div></section>
-  <section class="p" data-f="WEATHER"><h3>Weather <button class="b" id="wxB">REFRESH</button></h3><div id="wx" class="dim"></div></section>
-  <section class="p" data-f="SYSTEM_INFO"><h3>This device</h3><dl id="sys"></dl></section>
-  <section class="p" data-f="MEMORY"><h3>Memory</h3><ul id="memList"></ul><input id="memIn" placeholder="Remember something, then Enter" style="margin-top:8px"></section>
-  <section class="p" data-f="NOTES"><h3>Notes</h3><textarea id="notes" placeholder="Saved in this browser"></textarea></section>
- </aside>
- <main>
-  <header class="glass">
-   <div class="reactor"></div>
-   <div><h1 id="nm"></h1><small id="sub" class="sub"></small></div>
-   <span id="stat"></span>
-   <div class="bar">
-    <select id="convSel" aria-label="Conversation"></select>
-    <button class="b" id="newB">NEW</button><button class="b" id="clrB">CLEAR</button>
-    <button class="b" id="spkB">VOICE</button><button class="b" id="pbtn">PANELS</button>
-    <button class="b" id="setB" data-f="SETTINGS">SETTINGS</button>
-   </div>
-  </header>
-  <div id="chat" class="glass" aria-live="polite"></div>
-  <div id="form" class="glass">
-   <textarea id="inp" rows="1" placeholder="Type a message, or /help for commands"></textarea>
-   <button class="b" id="mic">MIC</button><button class="b" id="send">SEND</button>
-  </div>
- </main>
-</div>
+<div class="lamp"></div>
 
-<div id="modal" class="hide" data-f="SETTINGS">
- <div class="box glass">
-  <h3>Settings</h3>
-  <div class="warn">Security: GitHub Pages cannot hide a key. Anything entered here or in CONFIG runs in the browser and can be read by anyone with access to this page or this device. Use a free, limited key, or set a proxy URL pointing to a server you control that holds the real key.</div>
-  <label for="sProv">Provider</label><select id="sProv"></select>
-  <label for="sModel">Model</label><input id="sModel" autocomplete="off">
-  <label for="sKey">API key (not needed with a proxy)</label><input id="sKey" type="password" autocomplete="off">
-  <label for="sProxy">Proxy URL (optional)</label><input id="sProxy" placeholder="https://your-proxy.example.com/chat">
-  <label for="sRate">Speech rate</label><input id="sRate" type="range" min=".6" max="1.6" step=".1">
-  <div class="bar" style="margin:6px 0 0"><button class="b" id="sReset">RESET</button><button class="b" id="sClose">CANCEL</button><button class="b on" id="sSave">SAVE</button></div>
- </div>
-</div>
+<main>
+  <button class="orbwrap" id="orbBtn" aria-label="Talk to assistant"><canvas id="orb"></canvas><span id="label">JARVIS</span></button>
+  <div id="clock">--:--</div>
+  <div id="date"></div>
+  <div id="reply" aria-live="polite"></div>
+</main>
+
+<div id="toast" role="status"></div>
+
+<footer>
+  <div class="bar">
+    <input id="in" type="text" placeholder="Ask anything, or say the wake word" autocomplete="off" aria-label="Message">
+    <button class="ib" id="mic" aria-label="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="ib" id="scanBtn" aria-label="Homework scan"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button>
+    <button class="ib" id="menuBtn" aria-label="Chat history and settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+  <div class="task"><span><i></i><span id="st">online</span></span><span id="mdl"></span></div>
+</footer>
+
+<aside id="panel" aria-label="Panel">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="chat">Chat</button>
+    <button role="tab" data-tab="scan">Homework scan</button>
+    <button role="tab" data-tab="config">Config</button>
+    <button class="x" id="close" aria-label="Close panel">&times;</button>
+  </div>
+  <section class="pane" id="p-chat"><div id="log"><p class="empty">Nothing yet. Type below or tap the orb to talk.</p></div></section>
+
+  <section class="pane" id="p-scan">
+    <div class="view"><span id="vhint">Start the camera or upload a photo of your homework. You can also paste an image.</span><video id="vid" playsinline muted></video><img id="shot" alt="Captured homework"></div>
+    <div class="btns">
+      <button class="btn" id="camOn">Start camera</button>
+      <button class="btn" id="snap" hidden>Capture</button>
+      <button class="btn" id="up">Upload photo</button>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <div class="f"><label for="smode">Answer style</label>
+      <select id="smode"><option value="answers">Answers only</option><option value="work">Answers with working</option></select></div>
+    <div class="f"><label for="snote">Extra notes (optional)</label><input type="text" id="snote" placeholder="e.g. only question 3, show in metric"></div>
+    <div class="btns"><button class="btn main" id="solve">Solve</button><button class="btn" id="readOut" hidden>Read aloud</button></div>
+    <div id="out" aria-live="polite"></div>
+  </section>
+
+  <section class="pane" id="p-config"><div id="cfg"></div>
+    <div class="btns"><button class="btn" id="loadM">Load models from Groq</button><button class="btn" id="testV">Test voice</button><button class="btn" id="reset">Reset all</button></div>
+    <p class="empty">Everything is saved in this browser only. Your API key is sent to Groq and nowhere else. Never commit a key into your repo.</p>
+    <datalist id="models"></datalist>
+  </section>
+</aside>
 
 <script>
-"use strict";
-/* =====================================================================
-   J.A.R.V.I.S. CONFIG: edit this block. Every option here is used by the app.
-   Needs an API key: only AI.API_KEY (free key from the provider's console),
-   unless AI.PROXY_URL is set. Weather uses Open-Meteo and needs no key.
-   Values saved from the in-app SETTINGS panel override AI.PROVIDER, AI.MODEL,
-   AI.API_KEY, AI.PROXY_URL, VOICE.AUTO_SPEAK and VOICE.SPEECH_RATE (RESET clears them).
-   Text placeholders: {OWNER} {NAME}; SYSTEM_PROMPT also takes {DATE} {WEATHER} {MEMORY}.
-   SECURITY: a key placed here is public if this file is in a public repo.
-   ===================================================================== */
-const CONFIG = {
-  APP: {
-    NAME: "J.A.R.V.I.S.",
-    FULL_NAME: "Just A Rather Very Intelligent System",
-    VERSION: "0.1.0",
-    OWNER_NAME: "Sir",                 // how the assistant addresses you
-    ASSISTANT_NAME: "Jarvis",
-    GREETING: "Good day, {OWNER}. {NAME} at your service. How may I assist?",
-    DEBUG: false                       // true: log events to the browser console (never logs keys)
-  },
-  AI: {
-    ENABLED: true,
-    PROVIDER: "groq",                  // a key of PROVIDERS below
-    MODEL: "openai/gpt-oss-120b",  // check your provider's model list; free-tier models change
-    API_KEY: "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",                       // NEEDS KEY. Groq: console.groq.com/keys
-    PROXY_URL: "",                     // optional secure setup: your own server that accepts the same
-                                       // JSON body, adds the secret key server-side, forwards to the provider
-    SYSTEM_PROMPT: `You are {NAME}, a sophisticated personal AI assistant in the manner of J.A.R.V.I.S. from Iron Man, serving {OWNER}.
-Manner: composed, courteous and impeccably professional, with dry, understated British wit used sparingly. Address the user as {OWNER}.
-Be concise and precise. Lead with the answer, add detail only when it helps, and prefer short paragraphs because replies may be read aloud. Avoid emoji and heavy formatting.
-Be proactive: anticipate the obvious follow-up and offer a brief next step. Be honest about uncertainty. Never invent facts, live data or actions you cannot perform; say so plainly and suggest an alternative.
-Current date and time: {DATE}. {WEATHER}
-Known facts about {OWNER}: {MEMORY}`,
-    TEMPERATURE: 0.7,
-    MAX_TOKENS: 1024,
-    STREAMING: true,                   // show the reply as it is generated
-    HISTORY_LIMIT: 20,                 // most recent messages sent to the model
-    AUTO_MEMORY: true,                 // lets the AI save lasting facts to Memory (needs FEATURES.MEMORY)
-    // Add a provider = add an entry. Any OpenAI-compatible chat completions endpoint works.
-    PROVIDERS: {
-      groq:        { URL: "https://api.groq.com/openai/v1/chat/completions",   MODEL: "llama-3.3-70b-versatile",                 KEY_URL: "console.groq.com/keys" },
-      openrouter:  { URL: "https://openrouter.ai/api/v1/chat/completions",     MODEL: "meta-llama/llama-3.3-70b-instruct:free",  KEY_URL: "openrouter.ai/keys" },
-      huggingface: { URL: "https://router.huggingface.co/v1/chat/completions", MODEL: "meta-llama/Llama-3.3-70B-Instruct",       KEY_URL: "huggingface.co/settings/tokens" }
+/* ============================================================
+   CONFIG  —  defaults. Everything here can also be changed live
+   in the Config tab (saved to this browser's localStorage).
+   ============================================================ */
+const DEFAULTS = {
+  name: 'Jarvis',                                   // shown in the orb and used as the wake word
+  user: '',                                         // what it calls you
+  key: '',                                          // Groq API key (paste it in the Config tab instead of here if the repo is public)
+  model: 'llama-3.3-70b-versatile',                 // chat brain
+  vmodel: 'meta-llama/llama-4-scout-17b-16e-instruct', // vision model for homework scan
+  persona: 'butler',                                // butler | brief | wit | tutor
+  instr: '',                                        // your own custom instructions
+  temp: 0.7, max: 800, mem: 10,                     // creativity, reply length, remembered exchanges
+  speak: true, voice: '', rate: 1,                  // text to speech
+  wake: false,                                      // always listen for "<name>, ..."
+  accent: '#3fd0e6', h24: true
+};
+const PERSONAS = {
+  butler:'Calm, courteous and quietly witty, like a refined British butler. Be brief.',
+  brief:'Extremely concise. Answer in one or two sentences unless asked for more.',
+  wit:'Dry, sarcastic humour, but always genuinely helpful.',
+  tutor:'A patient tutor. Explain the reasoning step by step and check understanding.'
+};
+const FIELDS = [
+ ['name','Assistant name','text'],
+ ['user','Your name','text','What it calls you.'],
+ ['key','Groq API key','password','Free at console.groq.com. Stored only in this browser.'],
+ ['model','Chat model','text','Any Groq model id. Use "Load models" to see what your key can use.','models'],
+ ['vmodel','Vision model (homework scan)','text','Must support images.','models'],
+ ['persona','Personality','select',Object.keys(PERSONAS)],
+ ['instr','Custom instructions','textarea','Added to the system prompt, e.g. "I\u2019m in Year 10, UK curriculum."'],
+ ['temp','Creativity','range',0,1.5,.05],
+ ['max','Max reply tokens','number'],
+ ['mem','Memory (past exchanges)','number'],
+ ['speak','Speak replies','checkbox'],
+ ['voice','Voice','voice'],
+ ['rate','Speech speed','range',.6,1.6,.05],
+ ['wake','Always listen for the wake word','checkbox','Say "name, ..." and it answers. Needs Chrome, Edge or Safari.'],
+ ['accent','Accent colour','color'],
+ ['h24','24-hour clock','checkbox']
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const md = t => esc(t).replace(/```(?:\w*\n)?([\s\S]*?)```/g,'<pre>$1</pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/^\s*[-*] /gm,'\u2022 ').replace(/\n/g,'<br>');
+let C = {...DEFAULTS};
+try { Object.assign(C, JSON.parse(localStorage.getItem('jarvis.cfg') || '{}')); } catch(e){}
+const save = () => { try { localStorage.setItem('jarvis.cfg', JSON.stringify(C)); } catch(e){} };
+let toastT; const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),3500); };
+const hexRgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+let RGB = hexRgb(C.accent); const rgba = a => `rgba(${RGB[0]},${RGB[1]},${RGB[2]},${a})`;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- apply config ---------- */
+function apply(){
+  RGB = hexRgb(C.accent);
+  document.documentElement.style.setProperty('--accent', C.accent);
+  const n = C.name.trim() || 'Jarvis';
+  $('#label').textContent = n.toUpperCase();
+  document.title = n;
+  $('#mdl').textContent = C.model;
+}
+
+/* ---------- clock ---------- */
+function tick(){
+  const d = new Date();
+  $('#clock').textContent = d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:!C.h24});
+  $('#date').textContent = d.toLocaleDateString([], {weekday:'long', day:'numeric', month:'long'}).toLowerCase();
+}
+setInterval(tick, 1000);
+
+/* ---------- orb ---------- */
+const cv = $('#orb'), g = cv.getContext('2d');
+let S = 300, state = 'idle', amp = 0;
+function fit(){ const d = devicePixelRatio||1, r = cv.getBoundingClientRect(); S = r.width; cv.width = cv.height = Math.round(S*d); g.setTransform(d,0,0,d,0,0); }
+addEventListener('resize', fit);
+const N = 300, P = [], E = [];
+for (let i=0;i<N;i++){ const y=1-2*(i+.5)/N, r=Math.sqrt(1-y*y), a=i*2.399963; P.push([Math.cos(a)*r, y, Math.sin(a)*r]); }
+for (let i=0;i<N;i++) for (let j=i+1;j<N;j++) if (Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1],P[i][2]-P[j][2]) < .27) E.push([i,j]);
+const SPEED = {idle:.14, listening:.3, thinking:.9, speaking:.35}, LVL = {idle:0, listening:.5, thinking:.3, speaking:.85};
+function frame(ts){
+  const t = ts/1000, sp = SPEED[state]*(RM?.3:1);
+  amp += (LVL[state]-amp)*.05;
+  const pulse = RM ? 0 : amp*(.04*Math.sin(t*(state==='speaking'?9:3)) + (state==='speaking'?.03*Math.sin(t*17):0));
+  const cx = S/2, R = S*.34*(1+pulse);
+  g.clearRect(0,0,S,S);
+  const gr = g.createRadialGradient(cx,cx,R*.3,cx,cx,S*.5);
+  gr.addColorStop(0, rgba(.16+amp*.16)); gr.addColorStop(1, rgba(0)); g.fillStyle = gr; g.fillRect(0,0,S,S);
+  g.lineWidth = 1; g.strokeStyle = rgba(.35+amp*.3); g.beginPath(); g.arc(cx,cx,R*1.14,0,7); g.stroke();
+  if (state==='thinking'){ g.lineWidth=2; g.strokeStyle=rgba(1); g.beginPath(); g.arc(cx,cx,R*1.14,t*3,t*3+1.2); g.stroke(); }
+  const a = t*sp, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(.35), st = Math.sin(.35);
+  const Q = P.map(([x,y,z]) => { const X=x*ca+z*sa, Z=-x*sa+z*ca; return [cx+X*R, cx+(y*ct-Z*st)*R, y*st+Z*ct]; });
+  g.lineWidth = .6;
+  for (const [i,j] of E){ const z=(Q[i][2]+Q[j][2])/2; g.strokeStyle = rgba(.07+.3*(z+1)/2); g.beginPath(); g.moveTo(Q[i][0],Q[i][1]); g.lineTo(Q[j][0],Q[j][1]); g.stroke(); }
+  for (const q of Q){ g.fillStyle = rgba(.3+.7*(q[2]+1)/2); g.beginPath(); g.arc(q[0],q[1],.8+(q[2]+1)*.7,0,7); g.fill(); }
+  requestAnimationFrame(frame);
+}
+const LABELS = {idle:'online', listening:'listening', thinking:'thinking', speaking:'responding'};
+function setState(s){ state = s; $('#st').textContent = LABELS[s]; }
+
+/* ---------- Groq ---------- */
+const API = 'https://api.groq.com/openai/v1';
+async function groq(messages, model, onDelta, max){
+  if (!C.key){ openPanel('config'); throw new Error('Add your Groq API key in the Config tab.'); }
+  const r = await fetch(API+'/chat/completions', {method:'POST',
+    headers:{'Content-Type':'application/json', Authorization:'Bearer '+C.key},
+    body: JSON.stringify({model, messages, temperature:+C.temp, max_tokens:+(max||C.max), stream:true})});
+  if (!r.ok){ let m=''; try{ m=(await r.json()).error.message; }catch(e){} throw new Error(`Groq ${r.status}: ${m||r.statusText}`); }
+  const rd = r.body.getReader(), dec = new TextDecoder(); let buf='', full='';
+  for(;;){
+    const {done,value} = await rd.read(); if (done) break;
+    buf += dec.decode(value,{stream:true}); const lines = buf.split('\n'); buf = lines.pop();
+    for (const l of lines){
+      if (!l.startsWith('data:')) continue; const d = l.slice(5).trim(); if (d==='[DONE]') continue;
+      try { const j = JSON.parse(d).choices[0].delta.content; if (j){ full += j; onDelta(full); } } catch(e){}
     }
-  },
-  VOICE: {
-    ENABLED: true,                     // master switch for all voice features
-    WAKE_WORD: "Jarvis",
-    REQUIRE_WAKE_WORD: true,           // while the mic is on, only act on speech containing the wake word
-    SPEECH_RECOGNITION: true,          // mic button (Chrome, Edge, Safari; not Firefox)
-    TEXT_TO_SPEECH: true,              // speaker support
-    AUTO_SPEAK: true,                  // read replies aloud (VOICE button toggles)
-    LANGUAGE: "en-US",
-    VOICE_PREFERENCE: "British",       // matched against voice names; "British" prefers en-GB voices
-    SPEECH_RATE: 1.0,
-    SPEECH_PITCH: 0.9
-  },
-  APPEARANCE: {
-    ACCENT_COLOR: "#00d9ff",
-    BACKGROUND: "#050a12",
-    GLASS_EFFECTS: true,               // blur behind panels
-    ANIMATIONS: true,                  // reactor spin/pulse and moving particles
-    PARTICLES: true,
-    PARTICLE_COUNT: 60,
-    SHOW_CLOCK: true,
-    CLOCK_24H: false
-  },
-  FEATURES: { CHAT: true, VOICE: true, MEMORY: true, WEATHER: true, SYSTEM_INFO: true, NOTES: true, COMMANDS: true, SETTINGS: true },
-  STORAGE: {
-    TYPE: "localStorage",              // or "sessionStorage" (cleared when the tab closes)
-    PREFIX: "jarvis.",
-    MAX_CONVERSATIONS: 20,
-    SAVE_CHAT_HISTORY: true, SAVE_SETTINGS: true, SAVE_MEMORY: true, SAVE_NOTES: true
-  },
-  INTEGRATIONS: {
-    WEATHER_PROVIDER: "open-meteo",    // the only supported value; no key needed
-    WEATHER_LOCATION: "Canby, OR",              // e.g. "Portland"; blank uses your device location (asks permission)
-    WEATHER_UNITS: "celsius",          // "celsius" or "fahrenheit"
-    WEATHER_REFRESH_MIN: 30
   }
-};
+  return full;
+}
+const sys = () => `You are ${C.name}, a personal AI assistant running on the user's desk screen. ${PERSONAS[C.persona]||''} `
+  + (C.user ? `Address the user as ${C.user}. ` : '')
+  + `It is currently ${new Date().toLocaleString()}. Replies may be read aloud, so keep them short, plain and conversational unless detail is requested. `
+  + (C.instr ? `\nUser instructions: ${C.instr}` : '');
 
-/* ===== Helpers, storage, saved settings ===== */
-const $ = id => document.getElementById(id);
-const put = (id, v, k = "textContent") => { const e = $(id); if (e) e[k] = v; };
-const on = (id, ev, fn) => { const e = $(id); if (e) e["on" + ev] = fn; };
-const dbg = (...a) => CONFIG.APP.DEBUG && console.log("[JARVIS]", ...a);
-const fill = s => s.replace(/\{OWNER\}/g, CONFIG.APP.OWNER_NAME).replace(/\{NAME\}/g, CONFIG.APP.ASSISTANT_NAME);
-const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-const mem = {};
-const st = (() => { try { const s = window[CONFIG.STORAGE.TYPE]; s.setItem("t", 1); s.removeItem("t"); return s; }
-  catch (e) { return { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; }, removeItem: k => { delete mem[k]; } }; } })();
-const load = (k, d) => { try { const v = st.getItem(CONFIG.STORAGE.PREFIX + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
-const save = (k, v) => { try { st.setItem(CONFIG.STORAGE.PREFIX + k, JSON.stringify(v)); } catch (e) { dbg("save failed", k); } };
-
-const SAVED = [["AI", "PROVIDER"], ["AI", "MODEL"], ["AI", "API_KEY"], ["AI", "PROXY_URL"], ["VOICE", "AUTO_SPEAK"], ["VOICE", "SPEECH_RATE"]];
-if (CONFIG.STORAGE.SAVE_SETTINGS) { const s = load("settings", {}); for (const [g, k] of SAVED) if (s[g + "." + k] !== undefined) CONFIG[g][k] = s[g + "." + k]; }
-const saveSettings = () => CONFIG.STORAGE.SAVE_SETTINGS && save("settings", Object.fromEntries(SAVED.map(([g, k]) => [g + "." + k, CONFIG[g][k]])));
-
-/* ===== State ===== */
-const S = { convs: CONFIG.STORAGE.SAVE_CHAT_HISTORY ? load("convs", []) : [], cur: 0, busy: false, weather: "", listening: false, speaking: false,
-  mem: CONFIG.FEATURES.MEMORY && CONFIG.STORAGE.SAVE_MEMORY ? load("mem", []) : [] };
-if (!S.convs.length) S.convs = [{ title: "New conversation", msgs: [] }];
-S.cur = Math.min(CONFIG.STORAGE.SAVE_CHAT_HISTORY ? load("cur", 0) : 0, S.convs.length - 1);
-const conv = () => S.convs[S.cur];
-const chat = $("chat"), inp = $("inp");
-const scroll = () => { chat.scrollTop = chat.scrollHeight; };
-const noKey = () => CONFIG.AI.ENABLED && !CONFIG.AI.API_KEY && !CONFIG.AI.PROXY_URL;
-
-/* ===== Chat rendering ===== */
-// Minimal safe markdown: escapes HTML first, then code blocks, inline code, bold. Hides [[remember: ...]] tags.
-function md(t) {
-  t = t.replace(/\[\[remember:[\s\S]*?(\]\]|$)/g, "").trim();
-  return esc(t).replace(/```\w*\n?([\s\S]*?)```/g, "<pre>$1</pre>").replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+/* ---------- chat ---------- */
+let hist = [], busy = false, speaking = false;
+function addLog(role, text){
+  const log = $('#log'); if (log.querySelector('.empty')) log.innerHTML = '';
+  const d = document.createElement('div'); d.className = 'msg '+role;
+  d.innerHTML = `<small>${role==='user' ? (C.user||'you') : C.name}</small><div>${md(text)}</div>`;
+  log.appendChild(d); return d.lastChild;
 }
-function addMsg(r, html) {
-  const d = document.createElement("div");
-  d.className = "m " + r;
-  d.dataset.who = (r === "u" ? CONFIG.APP.OWNER_NAME : CONFIG.APP.ASSISTANT_NAME).toUpperCase();
-  d.innerHTML = '<div class="c"></div>';
-  d.firstChild.innerHTML = html; chat.appendChild(d); scroll(); return d.firstChild;
-}
-const say = t => addMsg("j", md(t));   // local assistant message (not sent to the model)
-function renderChat() {
-  chat.innerHTML = "";
-  const c = conv();
-  if (!c.msgs.length) say(fill(CONFIG.APP.GREETING));
-  c.msgs.forEach(m => addMsg(m.role === "user" ? "u" : "j", m.role === "user" ? esc(m.content) : md(m.content)));
-}
-function persist() {
-  if (CONFIG.STORAGE.SAVE_CHAT_HISTORY) { save("convs", S.convs); save("cur", S.cur); }
-  $("convSel").innerHTML = S.convs.map((c, i) => `<option value="${i}">${esc(c.title)}</option>`).join("");
-  $("convSel").value = S.cur;
-}
-function newConv() {
-  if (conv().msgs.length) {
-    S.convs.push({ title: "New conversation", msgs: [] });
-    while (S.convs.length > CONFIG.STORAGE.MAX_CONVERSATIONS) S.convs.shift();
-    S.cur = S.convs.length - 1;
-  }
-  persist(); renderChat();
-}
-function clearConv() { conv().msgs = []; conv().title = "New conversation"; persist(); renderChat(); }
-
-/* ===== AI brain (any OpenAI-compatible provider via CONFIG.AI.PROVIDERS) ===== */
-function sysPrompt() {
-  const A = CONFIG.AI;
-  let p = fill(A.SYSTEM_PROMPT).replace("{DATE}", new Date().toLocaleString())
-    .replace("{WEATHER}", S.weather ? "Local weather: " + S.weather + "." : "")
-    .replace("{MEMORY}", S.mem.length ? S.mem.join("; ") : "nothing yet");
-  if (CONFIG.FEATURES.MEMORY && A.AUTO_MEMORY) p += fill("\nIf {OWNER} shares a lasting personal fact or preference, append [[remember: the fact]] at the very end of your reply.");
-  return p;
-}
-const setup = () => {
-  const P = CONFIG.AI.PROVIDERS[CONFIG.AI.PROVIDER];
-  return `The AI core is offline because no API key is configured.\n\n1. Create a free key at ${P ? P.KEY_URL : "your provider’s console"}.\n2. Open SETTINGS and paste it, or set CONFIG.AI.API_KEY in the file.\n\nSecurity: a key used in browser code is visible to anyone who can open this page, and a key committed to a public repository is public. Use a free, limited key, or set a proxy URL to a server you control that keeps the key secret.`;
-};
-async function errText(r) {
-  let m = ""; try { m = (await r.json()).error?.message || ""; } catch (e) {}
-  const h = { 401: "The API key was rejected. Check it in SETTINGS.", 403: "The provider denied access.", 404: "Model or endpoint not found. Check the model name in SETTINGS.", 429: "Rate limit reached. Wait a moment and try again." }[r.status] || "";
-  return `${h} (HTTP ${r.status}${m ? ": " + m : ""})`.trim();
-}
-function setBusy(v) { S.busy = v; $("send").disabled = v; status(); }
-
-async function askAI() {
-  const A = CONFIG.AI, P = A.PROVIDERS[A.PROVIDER], c = conv();
-  if (!A.ENABLED) return say("The AI core is disabled (CONFIG.AI.ENABLED is false).");
-  if (!P && !A.PROXY_URL) return say(`Unknown provider “${A.PROVIDER}”. Choose one in SETTINGS.`);
-  if (noKey()) return say(setup());
-  const headers = { "Content-Type": "application/json" };
-  if (!A.PROXY_URL) headers.Authorization = "Bearer " + A.API_KEY;
-  const body = { model: A.MODEL || (P && P.MODEL), temperature: A.TEMPERATURE, max_tokens: A.MAX_TOKENS, stream: A.STREAMING,
-    messages: [{ role: "system", content: sysPrompt() }, ...c.msgs.slice(-A.HISTORY_LIMIT)] };
-  dbg("request", A.PROXY_URL || P.URL, body.model);
-  const el = addMsg("j", '<span class="dots"><i></i><i></i><i></i></span>'); let out = "";
-  setBusy(true);
+async function send(text){
+  text = (text||'').trim(); if (!text || busy) return;
+  $('#in').value = '';
+  if (/^(open |start )?(the )?(homework|scan)/i.test(text)) return openPanel('scan');
+  if (/^(open )?(the )?(settings|config)/i.test(text)) return openPanel('config');
+  hist.push({role:'user', content:text}); addLog('user', text);
+  const el = addLog('ai',''); $('#reply').innerHTML = '';
+  busy = true; setState('thinking');
   try {
-    const r = await fetch(A.PROXY_URL || P.URL, { method: "POST", headers, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error(await errText(r));
-    if (A.STREAMING && r.body) {                       // server-sent events: "data: {json}" lines
-      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
-      for (;;) {
-        const { done, value } = await rd.read(); if (done) break;
-        buf += dec.decode(value, { stream: true });
-        const lines = buf.split("\n"); buf = lines.pop();
-        for (const l of lines) {
-          if (!l.startsWith("data:")) continue;
-          const d = l.slice(5).trim(); if (d === "[DONE]") continue;
-          try { out += JSON.parse(d).choices[0].delta.content || ""; el.innerHTML = md(out); scroll(); } catch (e) {}
-        }
-      }
-    } else { out = (await r.json()).choices[0].message.content; el.innerHTML = md(out); }
-    if (!out.trim()) throw new Error("The model returned an empty response.");
-    finish(out);
-  } catch (e) {
-    el.parentElement.classList.add("err");
-    el.textContent = (e instanceof TypeError ? "Could not reach the provider. Check your connection, or the proxy’s CORS settings." : e.message);
-    if (out.trim()) finish(out);
+    const out = await groq([{role:'system',content:sys()}, ...hist.slice(-C.mem*2)], C.model, t => {
+      if (state==='thinking') setState('speaking');
+      el.innerHTML = md(t); const r = $('#reply'); r.innerHTML = md(t); r.scrollTop = r.scrollHeight;
+    });
+    hist.push({role:'assistant', content:out}); busy = false;
+    if (C.speak) speak(out); else setState('idle');
+  } catch(e){
+    busy = false; setState('idle'); $('#reply').innerHTML = `<span class="err">${esc(e.message)}</span>`; el.innerHTML = `<span class="err">${esc(e.message)}</span>`;
   }
-  setBusy(false);
-}
-function finish(out) {
-  if (CONFIG.FEATURES.MEMORY && CONFIG.AI.AUTO_MEMORY) for (const m of out.matchAll(/\[\[remember:\s*([\s\S]*?)\]\]/g)) remember(m[1]);
-  const clean = out.replace(/\[\[remember:[\s\S]*?\]\]/g, "").trim();
-  conv().msgs.push({ role: "assistant", content: clean }); persist(); speak(clean);
-}
-function send(t) {
-  t = t.trim(); if (!t || S.busy) return;
-  if (t[0] === "/" && CONFIG.FEATURES.COMMANDS) return runCmd(t);
-  if (!CONFIG.FEATURES.CHAT) return say("Chat is disabled (CONFIG.FEATURES.CHAT is false).");
-  const c = conv(); if (!c.msgs.length) c.title = t.slice(0, 30);
-  addMsg("u", esc(t)); c.msgs.push({ role: "user", content: t }); persist(); askAI();
 }
 
-/* ===== Memory ===== */
-function saveMem() { if (CONFIG.STORAGE.SAVE_MEMORY) save("mem", S.mem); renderMem(); }
-function remember(f) { f = f.trim(); if (f && !S.mem.includes(f)) { S.mem.push(f); saveMem(); } }
-function renderMem() { put("memList", S.mem.map((m, i) => `<li><span>${i + 1}. ${esc(m)}</span><button class="x" data-i="${i}" aria-label="Forget">×</button></li>`).join("") || '<li class="dim">Nothing stored.</li>', "innerHTML"); }
-
-/* ===== Weather (Open-Meteo, no key) and device info ===== */
-const WX = c => c === 0 ? "Clear" : c < 4 ? "Partly cloudy" : c < 50 ? "Fog" : c < 60 ? "Drizzle" : c < 70 ? "Rain" : c < 80 ? "Snow" : c < 90 ? "Showers" : "Thunderstorm";
-async function weather(city) {
-  const I = CONFIG.INTEGRATIONS; let lat, lon, name; city = city || I.WEATHER_LOCATION;
-  if (I.WEATHER_PROVIDER !== "open-meteo") throw new Error("Unsupported weather provider. Use “open-meteo”.");
-  if (city) {
-    const g = (await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name=" + encodeURIComponent(city))).json()).results?.[0];
-    if (!g) throw new Error("Location not found: " + city);
-    ({ latitude: lat, longitude: lon, name } = g);
-  } else {
-    const p = await new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, { timeout: 8000 }) : no(new Error("Geolocation unavailable")));
-    lat = p.coords.latitude; lon = p.coords.longitude; name = "Your location";
-  }
-  const c = (await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&temperature_unit=${I.WEATHER_UNITS}`)).json()).current;
-  return `${name}: ${WX(c.weather_code)}, ${Math.round(c.temperature_2m)}${I.WEATHER_UNITS === "fahrenheit" ? "°F" : "°C"}, humidity ${c.relative_humidity_2m}%, wind ${Math.round(c.wind_speed_10m)} km/h`;
-}
-async function refreshWeather() {
-  put("wx", "Acquiring…");
-  try { S.weather = await weather(); put("wx", S.weather); }
-  catch (e) { put("wx", "Unavailable: " + e.message + ". Set INTEGRATIONS.WEATHER_LOCATION or use /weather <city>."); }
-}
-async function sysData() {
-  const n = navigator, b = n.getBattery ? await n.getBattery().catch(() => null) : null;
-  return [["Platform", n.userAgentData?.platform || n.platform || "?"], ["CPU threads", n.hardwareConcurrency || "?"], ["Memory", n.deviceMemory ? n.deviceMemory + " GB" : "n/a"],
-    ["Screen", screen.width + "×" + screen.height], ["Network", n.onLine ? "Online" : "Offline"], ["Battery", b ? Math.round(b.level * 100) + "%" + (b.charging ? " charging" : "") : "n/a"],
-    ["Time zone", Intl.DateTimeFormat().resolvedOptions().timeZone]];
-}
-async function renderSys() { put("sys", (await sysData()).map(([k, v]) => `<dt>${k}</dt><dd>${esc(String(v))}</dd>`).join(""), "innerHTML"); }
-
-/* ===== Slash commands ===== */
-const G = (f, fn) => (...a) => CONFIG.FEATURES[f] ? fn(...a) : `That module is disabled (CONFIG.FEATURES.${f}).`;
-const CMD = {
-  help: ["List commands", () => Object.entries(CMD).map(([k, v]) => `/${k}: ${v[0]}`).join("\n")],
-  new: ["Start a new conversation", () => { newConv(); }],
-  clear: ["Clear this conversation", () => { clearConv(); }],
-  time: ["Show date and time", () => new Date().toLocaleString()],
-  weather: ["Weather, e.g. /weather Paris", G("WEATHER", async a => { try { return await weather(a); } catch (e) { return "Weather unavailable: " + e.message; } })],
-  sys: ["Device report", G("SYSTEM_INFO", async () => (await sysData()).map(r => r.join(": ")).join("\n"))],
-  remember: ["Store a fact, e.g. /remember I prefer tea", G("MEMORY", a => a ? (remember(a), "Understood, " + CONFIG.APP.OWNER_NAME + ". Remembered.") : "Usage: /remember <fact>")],
-  forget: ["Remove a fact: /forget <number|all>", G("MEMORY", a => {
-    if (a === "all") S.mem = []; else { const i = parseInt(a) - 1; if (!(i >= 0 && i < S.mem.length)) return "Usage: /forget <number|all>"; S.mem.splice(i, 1); }
-    saveMem(); return "Done."; })],
-  note: ["Append to notes: /note <text>", G("NOTES", a => { if (!a) return "Usage: /note <text>"; const n = $("notes"); n.value += (n.value ? "\n" : "") + a; n.oninput(); return "Noted."; })],
-  settings: ["Open settings", G("SETTINGS", () => { openSettings(); })]
-};
-async function runCmd(t) {
-  const [n, ...r] = t.slice(1).split(/\s+/), c = CMD[n.toLowerCase()];
-  addMsg("u", esc(t));
-  if (!c) return say(`Unknown command /${n}. Try /help.`);
-  const o = await c[1](r.join(" ")); if (o) say(o);
-}
-
-/* ===== Voice ===== */
-let voice = null, rec = null;
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-function pickVoice() {
-  if (!window.speechSynthesis) return;
-  const v = speechSynthesis.getVoices(), p = CONFIG.VOICE.VOICE_PREFERENCE.toLowerCase(), L = CONFIG.VOICE.LANGUAGE;
-  voice = v.find(x => (x.name + " " + x.lang).toLowerCase().includes(p)) || (/brit|uk/.test(p) && v.find(x => x.lang.replace("_", "-") === "en-GB")) || v.find(x => x.lang.startsWith(L.slice(0, 2))) || null;
-}
-function speak(t) {
-  const V = CONFIG.VOICE;
-  if (!V.ENABLED || !V.TEXT_TO_SPEECH || !V.AUTO_SPEAK || !window.speechSynthesis) return;
+/* ---------- voice ---------- */
+function speak(t){
+  if (!window.speechSynthesis) return setState('idle');
+  if (rec) rec.abort();
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t.replace(/```[\s\S]*?```/g, " code block ").replace(/[*`#_>]/g, ""));
-  u.lang = V.LANGUAGE; u.rate = V.SPEECH_RATE; u.pitch = V.SPEECH_PITCH; if (voice) u.voice = voice;
-  u.onstart = () => { S.speaking = true; status(); try { rec && rec.stop(); } catch (e) {} };   // don't hear ourselves
-  u.onend = u.onerror = () => { S.speaking = false; status(); if (S.listening) startRec(); };
+  const u = new SpeechSynthesisUtterance(t.replace(/[*`#_>]/g,'').replace(/\s+/g,' '));
+  const v = speechSynthesis.getVoices().find(v => v.name === C.voice); if (v) u.voice = v; u.rate = +C.rate;
+  u.onstart = () => { speaking = true; setState('speaking'); };
+  u.onend = u.onerror = () => { speaking = false; setState('idle'); if (C.wake) setTimeout(startRec, 300); };
   speechSynthesis.speak(u);
 }
-function startRec() { if (rec && !S.speaking) try { rec.start(); } catch (e) {} }
-function heard(t) {
-  const w = CONFIG.VOICE.WAKE_WORD.toLowerCase(), i = t.toLowerCase().indexOf(w);
-  if (CONFIG.VOICE.REQUIRE_WAKE_WORD) { if (i < 0) return; t = t.slice(i + w.length); }
-  t = t.replace(/^[\s,.:;!?-]+/, "");
-  if (t) send(t); else { const g = "Yes, " + CONFIG.APP.OWNER_NAME + "?"; say(g); speak(g); }
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, direct = false;
+function startRec(){
+  if (!SR) return toast('Voice input needs Chrome, Edge or Safari.');
+  if (rec || busy || speaking) return;
+  rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.continuous = !!C.wake; rec.interimResults = true;
+  rec.onresult = e => {
+    let fin = '', int = '';
+    for (let i=e.resultIndex;i<e.results.length;i++){ const r = e.results[i]; if (r.isFinal) fin += r[0].transcript; else int += r[0].transcript; }
+    if (int && (direct || !C.wake)) $('#in').value = int;
+    if (fin) heard(fin.trim());
+  };
+  rec.onend = () => { rec = null; if (state==='listening') setState('idle'); if (C.wake) setTimeout(startRec, 400); };
+  rec.onerror = e => { if (e.error==='not-allowed'||e.error==='service-not-allowed'){ C.wake=false; save(); toast('Microphone access was blocked.'); } };
+  try { rec.start(); } catch(e){ rec = null; return; }
+  if (direct || !C.wake) setState('listening');
 }
-function initVoice() {
-  const V = CONFIG.VOICE;
-  if (!(CONFIG.FEATURES.VOICE && V.ENABLED && V.SPEECH_RECOGNITION && SR)) return $("mic").remove();
-  rec = new SR(); rec.lang = V.LANGUAGE; rec.continuous = true; rec.interimResults = false;
-  rec.onresult = e => heard(e.results[e.results.length - 1][0].transcript.trim());
-  rec.onend = () => { if (S.listening && !S.speaking) setTimeout(startRec, 300); };
-  rec.onerror = e => { if (/not-allowed|service-not-allowed/.test(e.error)) { S.listening = false; $("mic").classList.remove("on"); status(); say("Microphone access was denied. Allow it in your browser settings."); } };
-  $("mic").onclick = () => { S.listening = !S.listening; $("mic").classList.toggle("on", S.listening); status(); S.listening ? startRec() : rec.stop(); };
+function heard(t){
+  if (C.wake && !direct){
+    const i = t.toLowerCase().indexOf(C.name.trim().toLowerCase()); if (i < 0) return;
+    t = t.slice(i + C.name.trim().length).replace(/^[,.\s]+/,'');
+    if (!t) return speak('Yes?');
+  }
+  direct = false; send(t);
 }
-function initSpeakBtn() {
-  const V = CONFIG.VOICE, b = $("spkB"), show = () => b.textContent = "VOICE: " + (V.AUTO_SPEAK ? "ON" : "OFF");
-  if (!(V.ENABLED && V.TEXT_TO_SPEECH && window.speechSynthesis)) return b.remove();
-  show(); b.onclick = () => { V.AUTO_SPEAK = !V.AUTO_SPEAK; if (!V.AUTO_SPEAK) speechSynthesis.cancel(); show(); saveSettings(); };
-}
-
-/* ===== Settings panel ===== */
-function openSettings() {
-  const A = CONFIG.AI;
-  $("sProv").innerHTML = Object.keys(A.PROVIDERS).map(k => `<option>${k}</option>`).join("");
-  $("sProv").value = A.PROVIDER; $("sModel").value = A.MODEL; $("sKey").value = A.API_KEY; $("sProxy").value = A.PROXY_URL; $("sRate").value = CONFIG.VOICE.SPEECH_RATE;
-  $("modal").classList.remove("hide");
-}
-function initSettings() {
-  on("setB", "click", openSettings);
-  on("sClose", "click", () => $("modal").classList.add("hide"));
-  on("sProv", "change", e => { $("sModel").value = CONFIG.AI.PROVIDERS[e.target.value].MODEL; });
-  on("sReset", "click", () => { st.removeItem(CONFIG.STORAGE.PREFIX + "settings"); location.reload(); });
-  on("sSave", "click", () => {
-    const A = CONFIG.AI;
-    A.PROVIDER = $("sProv").value; A.MODEL = $("sModel").value.trim(); A.API_KEY = $("sKey").value.trim(); A.PROXY_URL = $("sProxy").value.trim();
-    CONFIG.VOICE.SPEECH_RATE = parseFloat($("sRate").value);
-    saveSettings(); $("modal").classList.add("hide"); status(); say("Settings applied.");
-  });
+function listenNow(){
+  if (speaking){ speechSynthesis.cancel(); speaking = false; setState('idle'); return; }
+  direct = true; if (rec){ setState('listening'); } else startRec();
 }
 
-/* ===== Look and feel ===== */
-function status() {
-  const V = CONFIG.VOICE;
-  put("stat", S.busy ? "● PROCESSING" : S.speaking ? "● SPEAKING" : S.listening ? "● LISTENING" + (V.REQUIRE_WAKE_WORD ? " FOR “" + V.WAKE_WORD.toUpperCase() + "”" : "") : noKey() ? "● API KEY REQUIRED" : "● STANDBY");
-  document.body.classList.toggle("busy", S.busy || S.speaking);
+/* ---------- panel ---------- */
+function openPanel(tab){
+  $('#panel').classList.add('open');
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===tab));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id==='p-'+tab));
+  if (tab!=='scan') stopCam();
+  if (tab==='chat'){ const l=$('#p-chat'); l.scrollTop=l.scrollHeight; }
 }
-function tick() {
-  const d = new Date();
-  put("clk", d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: !CONFIG.APPEARANCE.CLOCK_24H }));
-  put("dt", d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" }));
+function closePanel(){ $('#panel').classList.remove('open'); stopCam(); }
+document.querySelectorAll('.tabs [data-tab]').forEach(b => b.onclick = () => openPanel(b.dataset.tab));
+$('#close').onclick = closePanel; $('#menuBtn').onclick = () => openPanel('chat'); $('#scanBtn').onclick = () => openPanel('scan');
+addEventListener('keydown', e => {
+  if (e.key==='Escape') closePanel();
+  if (e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); $('#in').focus(); }
+});
+$('#in').addEventListener('keydown', e => { if (e.key==='Enter') send($('#in').value); });
+$('#mic').onclick = listenNow; $('#orbBtn').onclick = listenNow;
+
+/* ---------- config UI ---------- */
+function buildCfg(){
+  const box = $('#cfg'); box.innerHTML = '';
+  for (const [k,label,type,a,b,c] of FIELDS){
+    const f = document.createElement('div'); f.className = 'f' + ((type==='checkbox'||type==='color') ? ' row' : '');
+    let inp, hint = (type==='range'||type==='select'||type==='voice') ? '' : (a||'');
+    if (type==='textarea') inp = document.createElement('textarea');
+    else if (type==='select'||type==='voice'){ inp = document.createElement('select'); }
+    else { inp = document.createElement('input'); inp.type = type; }
+    inp.id = 'c-'+k;
+    if (type==='select') (a).forEach(o => inp.add(new Option(o, o)));
+    if (type==='voice'){ inp.add(new Option('System default','')); speechSynthesis.getVoices().forEach(v => inp.add(new Option(`${v.name} (${v.lang})`, v.name))); }
+    if (type==='range'){ inp.min=a; inp.max=b; inp.step=c; }
+    if (k==='model'||k==='vmodel'){ inp.setAttribute('list','models'); hint = a; }
+    if (k==='key') inp.autocomplete = 'off';
+    if (type==='checkbox') inp.checked = !!C[k]; else inp.value = C[k];
+    const ev = (type==='checkbox'||type==='select'||type==='voice') ? 'change' : 'input';
+    inp.addEventListener(ev, () => {
+      C[k] = type==='checkbox' ? inp.checked : (['range','number'].includes(type) ? +inp.value : inp.value);
+      save(); apply();
+      if (k==='wake'){ if (C.wake) startRec(); else if (rec) rec.abort(); }
+    });
+    const lab = document.createElement('label'); lab.htmlFor = inp.id; lab.textContent = label;
+    f.append(lab, inp);
+    if (hint && typeof hint==='string'){ const s = document.createElement('small'); s.textContent = hint; f.append(s); }
+    box.append(f);
+  }
 }
-function particles() {
-  const cv = $("fx"), x = cv.getContext("2d"), A = CONFIG.APPEARANCE; let w, h;
-  const rs = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; }; rs(); addEventListener("resize", rs);
-  const P = Array.from({ length: A.PARTICLE_COUNT }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 }));
-  (function frame() {
-    x.clearRect(0, 0, w, h); x.fillStyle = x.strokeStyle = A.ACCENT_COLOR;
-    for (const p of P) {
-      if (A.ANIMATIONS) { p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h; }
-      x.globalAlpha = .5; x.fillRect(p.x, p.y, 2, 2);
-      for (const q of P) { const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 110) { x.globalAlpha = .13 * (1 - d / 110); x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke(); } }
-    }
-    if (A.ANIMATIONS) requestAnimationFrame(frame);
-  })();
-}
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = buildCfg;
+$('#loadM').onclick = async () => {
+  if (!C.key) return toast('Add your API key first.');
+  try {
+    const r = await fetch(API+'/models', {headers:{Authorization:'Bearer '+C.key}}); if (!r.ok) throw 0;
+    const j = await r.json(); $('#models').innerHTML = j.data.map(m => `<option value="${m.id}">`).join('');
+    toast(`${j.data.length} models loaded. Click a model field to pick one.`);
+  } catch(e){ toast('Could not load models. Check your key.'); }
+};
+$('#testV').onclick = () => { const t=C.speak; C.speak=true; speak(`${C.user ? C.user+', ' : ''}all systems are online.`); C.speak=t; };
+$('#reset').onclick = () => { if (confirm('Reset all settings, including your API key?')){ C={...DEFAULTS}; save(); buildCfg(); apply(); } };
 
-/* ===== Start-up ===== */
-(function init() {
-  const A = CONFIG.APPEARANCE, root = document.documentElement.style;
-  root.setProperty("--a", A.ACCENT_COLOR); root.setProperty("--bg", A.BACKGROUND);
-  document.querySelector("meta[name=theme-color]").content = A.BACKGROUND;
-  document.body.classList.toggle("anim", A.ANIMATIONS); document.body.classList.toggle("fx", A.GLASS_EFFECTS);
-  document.title = CONFIG.APP.NAME; put("nm", CONFIG.APP.NAME); put("sub", CONFIG.APP.FULL_NAME + " v" + CONFIG.APP.VERSION);
-  document.querySelectorAll("[data-f]").forEach(e => { if (!CONFIG.FEATURES[e.dataset.f]) e.remove(); });
-  if (A.PARTICLES) particles(); else $("fx").remove();
-  if (A.SHOW_CLOCK) { tick(); setInterval(tick, 1000); } else $("clkP").remove();
+/* ---------- homework scan ---------- */
+let stream = null, imgData = null;
+function showImg(d){ imgData = d; const i=$('#shot'); i.src = d; i.style.display='block'; $('#vid').style.display='none'; $('#vhint').style.display='none'; }
+function toData(src,w,h){ const s = Math.min(1, 1600/Math.max(w,h)), c = document.createElement('canvas'); c.width = Math.round(w*s); c.height = Math.round(h*s); c.getContext('2d').drawImage(src,0,0,c.width,c.height); return c.toDataURL('image/jpeg',.85); }
+async function useFile(f){ if (!f || !f.type.startsWith('image/')) return; stopCam(); const b = await createImageBitmap(f); showImg(toData(b,b.width,b.height)); }
+function stopCam(){ if (stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } $('#snap').hidden = true; $('#vid').style.display = 'none'; if (!imgData) $('#vhint').style.display = ''; }
+$('#camOn').onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment', width:{ideal:1920}}});
+    const v = $('#vid'); v.srcObject = stream; await v.play(); v.style.display='block'; $('#shot').style.display='none'; $('#vhint').style.display='none'; $('#snap').hidden = false; imgData = null;
+  } catch(e){ toast('Camera unavailable. Allow access, or upload a photo.'); }
+};
+$('#snap').onclick = () => { const v = $('#vid'); showImg(toData(v, v.videoWidth, v.videoHeight)); stopCam(); };
+$('#up').onclick = () => $('#file').click();
+$('#file').onchange = e => useFile(e.target.files[0]);
+addEventListener('paste', e => { const f = [...(e.clipboardData?.files||[])][0]; if (f){ openPanel('scan'); useFile(f); } });
+let lastOut = '';
+$('#solve').onclick = async () => {
+  if (!imgData) return toast('Capture or upload a photo first.');
+  const work = $('#smode').value==='work', note = $('#snote').value.trim(), out = $('#out');
+  const prompt = 'Read every question visible in this image of homework. For each question give its number and the final answer in bold.'
+    + (work ? ' Then show brief working (max 4 short lines).' : ' Keep it to the answers only.')
+    + ' Check arithmetic twice. If anything is unreadable or ambiguous, say so instead of guessing.' + (note ? ' Notes from the student: '+note : '');
+  out.innerHTML = '<span class="empty">Reading the page...</span>'; $('#readOut').hidden = true; setState('thinking');
+  try {
+    lastOut = await groq([{role:'system',content:`You are ${C.name}, an accurate homework answer-checker.`},
+      {role:'user',content:[{type:'text',text:prompt},{type:'image_url',image_url:{url:imgData}}]}], C.vmodel, t => { setState('speaking'); out.innerHTML = md(t); }, 1500);
+    setState('idle'); $('#readOut').hidden = false;
+  } catch(e){ setState('idle'); out.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+$('#readOut').onclick = () => { const t=C.speak; C.speak=true; speak(lastOut); C.speak=t; };
 
-  on("newB", "click", newConv); on("clrB", "click", clearConv); on("pbtn", "click", () => $("side").classList.toggle("open"));
-  chat.onclick = () => $("side").classList.remove("open");
-  on("convSel", "change", e => { S.cur = +e.target.value; persist(); renderChat(); });
-  const go = () => { if (S.busy) return; const v = inp.value; inp.value = ""; inp.style.height = "auto"; send(v); };
-  on("send", "click", go);
-  inp.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); go(); } };
-  inp.oninput = () => { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight, 140) + "px"; };
-
-  on("memList", "click", e => { const i = e.target.dataset.i; if (i !== undefined) { S.mem.splice(+i, 1); saveMem(); } });
-  on("memIn", "keydown", e => { if (e.key === "Enter" && e.target.value.trim()) { remember(e.target.value); e.target.value = ""; } });
-  if ($("notes")) { $("notes").value = CONFIG.STORAGE.SAVE_NOTES ? load("notes", "") : ""; $("notes").oninput = () => CONFIG.STORAGE.SAVE_NOTES && save("notes", $("notes").value); }
-  on("wxB", "click", refreshWeather);
-  if (CONFIG.FEATURES.WEATHER) { refreshWeather(); setInterval(refreshWeather, CONFIG.INTEGRATIONS.WEATHER_REFRESH_MIN * 60000); }
-  if (CONFIG.FEATURES.SYSTEM_INFO) { renderSys(); setInterval(renderSys, 15000); }
-  renderMem();
-
-  if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = pickVoice; pickVoice(); }
-  initVoice(); initSpeakBtn(); initSettings();
-  persist(); renderChat(); status();
-  if (noKey()) say(setup());
-  if (CONFIG.AI.API_KEY && /github\.io$/.test(location.hostname)) say("Warning: an API key is configured on a public host. Anyone who opens this page can read it.");
-})();
+/* ---------- boot ---------- */
+apply(); buildCfg(); tick(); setState('idle');
+requestAnimationFrame(() => { fit(); requestAnimationFrame(frame); });
+if (C.wake) startRec();
+if (!C.key) setTimeout(() => toast('Open the menu, then Config, to add your Groq key.'), 1200);
 </script>
 </body>
 </html>
