@@ -1,539 +1,270 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070d18">
-<title>J.A.R.V.I.S. V2</title>
-<style>
-:root {
-  --bg:#070d18;
-  --panel:#101c2d;
-  --blue:#43caff;
-  --text:#eaf6ff;
-  --muted:#8199b2;
-  --line:rgba(67,202,255,.17);
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:
- radial-gradient(ellipse at 50% 0%,#102d48,transparent 55%),var(--bg);
- color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- min-height:100vh
-}
-header{
- height:72px;padding:0 5%;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--line);
- background:#080f1ddd;position:sticky;top:0;z-index:5
-}
-.logo{font-size:21px;font-weight:800;letter-spacing:5px}
-.logo span{color:var(--blue)}
-.status{font-size:10px;letter-spacing:2px;color:#ffbd63}
-main{max-width:1250px;margin:auto;padding:24px 17px 50px}
-.top{text-align:center;padding:18px 0 30px}
-.eyebrow{font-size:10px;color:var(--blue);letter-spacing:4px}
-.clock{font-size:clamp(48px,10vw,76px);font-weight:200;letter-spacing:3px;margin-top:12px}
-.date{font-size:13px;color:var(--muted)}
-.reactor{
- width:125px;height:125px;border:1px solid var(--blue);
- border-radius:50%;margin:25px auto 15px;display:grid;place-items:center;
- box-shadow:0 0 35px #168dcc44,inset 0 0 25px #168dcc22;
- position:relative;animation:pulse 3s infinite
-}
-.reactor:before{
- content:"";position:absolute;inset:9px;border:1px dashed var(--blue);
- border-radius:50%;animation:spin 15s linear infinite
-}
-.reactor:after{
- content:"";position:absolute;inset:23px;border:1px solid #43caff66;border-radius:50%
-}
-.core{font-size:40px;color:var(--blue);text-shadow:0 0 25px var(--blue)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{box-shadow:0 0 55px #168dcc66,inset 0 0 35px #168dcc33}}
-h1{font-size:23px;font-weight:400;margin:12px 0 5px}
-.sub{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.panel{
- background:linear-gradient(145deg,#142338,#0b1525);
- border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0
-}
-.panel h2{font-size:12px;letter-spacing:2px;color:var(--blue);margin:0 0 17px}
-.chat{grid-column:span 2}
-.messages{
- height:270px;overflow-y:auto;display:flex;flex-direction:column;
- gap:12px;padding:4px 2px 14px
-}
-.message{
- padding:12px 14px;border-radius:10px;font-size:13px;
- line-height:1.65;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere
-}
-.jarvis{background:#142c43;border-left:2px solid var(--blue);align-self:flex-start}
-.user{background:#123d56;border-right:2px solid #58d7ff;align-self:flex-end}
-.controls{display:flex;gap:8px}
-input,textarea{
- background:#081321;border:1px solid var(--line);border-radius:8px;
- padding:12px;color:var(--text);font:inherit;font-size:13px;outline:none;width:100%
-}
-input:focus,textarea:focus{border-color:var(--blue)}
-button{
- border:1px solid #43caff55;border-radius:8px;padding:11px 14px;
- background:linear-gradient(135deg,#168dcc,#14577e);
- color:white;font-weight:650;font-size:12px;cursor:pointer;white-space:nowrap
-}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.secondary{background:#17283d}
-textarea{resize:vertical;min-height:110px}
-.modelbox{background:#091523;padding:13px;border-radius:9px;margin-bottom:12px}
-.modelrow{display:flex;justify-content:space-between;gap:10px;font-size:11px}
-.progress{height:5px;background:#24364b;border-radius:5px;margin-top:12px;overflow:hidden}
-.bar{height:100%;width:0;background:var(--blue);transition:width .3s}
-.small{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.6}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.taskrow{display:flex;gap:9px;align-items:center;margin-top:10px;background:#091523;padding:10px;border-radius:8px;font-size:12px}
-.taskrow span{flex:1;overflow-wrap:anywhere}
-.taskrow.done span{text-decoration:line-through;color:var(--muted)}
-.taskrow button{padding:5px 9px}
-.timer{text-align:center;font-size:44px;font-weight:200;margin:15px}
-footer{text-align:center;color:#536d85;font-size:10px;letter-spacing:3px;margin-top:30px}
-@media(max-width:650px){
- header{padding:0 15px;height:62px}.logo{font-size:17px}
- main{padding:15px 11px 35px}.grid{grid-template-columns:1fr}
- .chat{grid-column:span 1}.panel{padding:15px}
- .controls input{min-width:0}.clock{font-size:53px}
-}
-</style>
-</head>
+<title>JARVIS</title><style>
+:root{--a:#2fa8ff;--a2:#bfe9ff;--bg:#0b0c0e;--b:1;--s:1}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--a2);font:300 14px "Helvetica Neue",Arial,sans-serif;filter:brightness(var(--b))}
+body.grid{background-image:linear-gradient(rgba(200,220,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(200,220,255,.09) 1px,transparent 1px),
+linear-gradient(rgba(200,220,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,220,255,.04) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:center}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 15%,rgba(0,0,0,.65) 85%)}
+#hud{position:fixed;inset:0;width:100%;height:100%}
+#topbar{position:fixed;top:14px;left:50%;width:min(300px,50vw);height:10px;transform:translateX(-50%);border:1px solid rgba(200,230,255,.35);border-bottom:0;border-radius:12px 12px 0 0;opacity:.6}
+#name{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%) scale(var(--s));font-weight:400;letter-spacing:.32em;font-size:clamp(14px,2.2vw,24px);color:#fff;text-shadow:0 0 12px var(--a);pointer-events:none;padding-left:.32em}
+#status{position:fixed;left:50%;top:calc(45% + min(17vw,17vh));transform:translateX(-50%);font-size:11px;letter-spacing:.3em;opacity:.55}
+#dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:5}
+button{background:none;border:0;color:var(--a2);cursor:pointer;font:inherit;padding:10px 14px;min-width:44px;min-height:44px;opacity:.7;transition:.2s}
+button:hover,button.on{opacity:1;color:#fff;text-shadow:0 0 8px var(--a)}button:focus-visible,input:focus-visible{outline:1px solid var(--a)}
+#cmd{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);width:min(420px,86vw);z-index:5}
+#txt{width:100%;background:rgba(10,14,20,.5);border:0;border-bottom:1px solid rgba(190,230,255,.35);color:#fff;padding:9px 4px;text-align:center;font:inherit;letter-spacing:.08em}
+.panel{position:fixed;top:60px;right:20px;width:min(380px,calc(100vw - 40px));max-height:calc(100vh - 170px);overflow:auto;background:rgba(8,12,18,.82);border:1px solid rgba(100,190,255,.35);border-left:3px solid var(--a);padding:14px;opacity:0;transform:translateX(30px);pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1);z-index:4;backdrop-filter:blur(6px)}
+.panel.open{opacity:1;transform:none;pointer-events:auto}
+.panel header{display:flex;justify-content:space-between;align-items:center;letter-spacing:.2em;color:#fff;margin-bottom:10px}
+.dim{opacity:.55}#log .m{margin:8px 0;line-height:1.5}#log .u{color:#fff;text-align:right}#log .j{color:var(--a2)}
+.card{display:block;padding:8px 0;border-top:1px solid rgba(100,190,255,.2);color:inherit;text-decoration:none}.card b{color:#fff;font-weight:400}.card small{opacity:.55}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.imgs a{color:inherit;font-size:11px}.imgs img{width:100%;height:100px;object-fit:cover;border:1px solid rgba(100,190,255,.3)}
+#np{display:flex;gap:10px;align-items:center;margin-bottom:8px}#art{width:56px;height:56px;object-fit:cover;background:#111;border:1px solid rgba(100,190,255,.3)}
+.row{display:flex;flex-wrap:wrap}input[type=range]{width:100%;accent-color:var(--a)}#lib button,#linkList button{display:block;width:100%;text-align:left}
+@media(max-width:700px){.panel{top:auto;bottom:130px;right:20px;max-height:50vh}#dock{gap:0}}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}}
+</style></head>
 <body>
+<canvas id="hud"></canvas>
+<div id="topbar"></div>
+<div id="name" data-name></div>
+<div id="status"></div>
 
-<header>
- <div class="logo">J.A.R.V.I.S<span>.</span></div>
- <div class="status" id="systemStatus">SYSTEM STANDBY</div>
-</header>
+<nav id="dock">
+  <button data-panel="chat" title="Conversation">&#9993;</button>
+  <button data-panel="research" title="Research">&#9906;</button>
+  <button data-panel="music" title="Music">&#9835;</button>
+  <button data-panel="links" title="Shortcuts">&#9783;</button>
+  <button id="mic" title="Microphone">&#9679;</button>
+  <button id="mute" title="Mute / interrupt speech">&#9724;</button>
+</nav>
 
-<main>
-<section class="top">
- <div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div>
- <div class="clock" id="clock">00:00:00</div>
- <div class="date" id="date"></div>
- <div class="reactor"><div class="core">✧</div></div>
- <h1 id="greeting">Good day, Sir.</h1>
- <div class="sub">Just A Rather Very Intelligent System</div>
-</section>
+<section class="panel" id="p-chat"><header>Conversation <button id="clear">clear</button></header><div id="log"></div></section>
+<section class="panel" id="p-research"><header>Research</header><div id="res"><p class="dim">Nothing retrieved yet. Ask me to research a topic or show pictures.</p></div></section>
+<section class="panel" id="p-music"><header>Music</header>
+  <div id="np"><img id="art" alt=""><div><b id="title">Nothing playing</b><br><span id="artist" class="dim"></span></div></div>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Progress">
+  <div class="row"><button id="prev">&#9664;&#9664;</button><button id="pp">&#9654;</button><button id="next">&#9654;&#9654;</button><button id="shuf">shuffle</button><button id="rep">repeat</button></div>
+  <input id="vol" type="range" min="0" max="100" aria-label="Volume"><div id="lib"></div></section>
+<section class="panel" id="p-links"><header>Shortcuts</header><div id="linkList"></div></section>
 
-<div class="grid">
+<form id="cmd" autocomplete="off"><input id="txt" placeholder="" aria-label="Command"></form>
+<script>
+/* =====================================================================
+   CONFIG — everything you may want to change lives here.
+   ===================================================================== */
+const CONFIG = {
+  /* ---- Identity: change name once, it updates everywhere ---- */
+  identity: {
+    name: "JARVIS",
+    fullName: "Just A Rather Very Intelligent System",
+    userTitle: "sir",                       // how it addresses you
+    greeting: "At your service, {user}.",
+    personality: "You are {name}, a calm, articulate, slightly witty assistant. Be concise and professional. Address the user as {user}.",
+    voiceName: "",                          // part of a voice name, e.g. "Daniel" or "UK"; empty = browser default
+    lang: "en-GB",
+    wakePhrases: ["hey jarvis", "jarvis"],  // stripped from the start of what you say
+  },
+  /* ---- Appearance ---- */
+  appearance: {
+    accent: "#2fa8ff", accent2: "#bfe9ff", background: "#0b0c0e",
+    brightness: 1, animation: 1, scale: 1,  // animation 0..2, scale ~0.6..1.4
+    showGrid: true, showParticles: true, showTicks: true,
+  },
+  /* ---- Custom links: voice aliases open the URL ---- */
+  links: [
+    { name: "YouTube", url: "https://youtube.com", aliases: ["open youtube", "launch youtube"] },
+    { name: "Google",  url: "https://google.com",  aliases: ["open google"] },
+    { name: "Spotify", url: "https://open.spotify.com", aliases: ["launch spotify", "open spotify"] },
+  ],
+  /* ---- Custom commands: say[] phrases -> action ----
+     actions: panel (arg: chat|research|music|links), music (arg: play|pause|next|prev|shuffle),
+              open (arg: url), theme (arg: {accent:"#ff4040"}), mic, clear                       */
+  commands: [
+    { say: ["show conversation", "open chat"], action: "panel", arg: "chat" },
+    { say: ["show shortcuts"], action: "panel", arg: "links" },
+    { say: ["red alert"], action: "theme", arg: { accent: "#ff3b3b" } },
+    { say: ["back to normal", "blue mode"], action: "theme", arg: { accent: "#2fa8ff" } },
+    { say: ["play music", "play my music"], action: "music", arg: "play" },
+  ],
+  /* ---- Music: drop MP3s into assets/music and add an entry ---- */
+  music: {
+    volume: 0.6, shuffle: false, repeat: "all", // repeat: off | all | one
+    library: [
+      // { title: "Example Song", artist: "Example Artist", file: "assets/music/example.mp3", art: "assets/images/example.jpg", aliases: ["play example song"] },
+    ],
+  },
+  /* ---- Integrations (NEVER put secret keys here: this file is public) ----
+     ai.endpoint: your own proxy. POST {system, messages:[{role,content}]} -> {reply:"..."}
+     search.endpoint: your own proxy. GET ?type=news|articles|images&q=... -> {results:[{title,snippet,url,source,date,image}]}
+     With no endpoint: articles+images use Wikipedia/Wikimedia Commons (free, no key). News needs an endpoint. */
+  integrations: {
+    ai: { endpoint: "" },
+    search: { endpoint: "" },
+  },
+};
 
-<section class="panel chat">
- <h2>◈ INTELLIGENCE INTERFACE</h2>
- <div class="modelbox">
-  <div class="modelrow">
-   <span id="modelStatus">AI BRAIN: NOT LOADED</span>
-   <span id="modelPercent">0%</span>
-  </div>
-  <div class="progress"><div class="bar" id="progressBar"></div></div>
-  <div class="small" id="modelInfo">
-   Load your local AI model to activate JARVIS intelligence.
-  </div>
-  <div class="actions">
-   <button id="loadBtn" onclick="loadAI()">INITIALIZE AI BRAIN</button>
-   <button class="secondary" onclick="checkGPU()">CHECK HARDWARE</button>
-  </div>
- </div>
+/* ============================ CORE ============================ */
+const $ = s => document.querySelector(s), A = CONFIG.appearance, I = CONFIG.identity;
+const fill = t => t.replace(/{name}/g, I.name).replace(/{user}/g, I.userTitle);
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const history = [];
+let state = "idle", muted = false;
 
- <div class="messages" id="messages"></div>
- <div class="controls">
-  <input id="command" placeholder="Speak your mind, Sir..." autocomplete="off">
-  <button id="sendBtn" onclick="sendMessage()">SEND</button>
-  <button class="secondary" onclick="listen()">🎙</button>
- </div>
- <div class="actions">
-  <button class="secondary" onclick="clearChat()">CLEAR CHAT</button>
-  <button class="secondary" onclick="toggleSpeech()" id="speechBtn">VOICE: ON</button>
- </div>
-</section>
+document.querySelectorAll("[data-name]").forEach(e => e.textContent = I.name);
+document.title = I.name; $("#txt").placeholder = `Message ${I.name}…`;
+const rs = document.documentElement.style;
+rs.setProperty("--a", A.accent); rs.setProperty("--a2", A.accent2); rs.setProperty("--bg", A.background);
+rs.setProperty("--b", A.brightness); rs.setProperty("--s", A.scale);
+document.body.classList.toggle("grid", A.showGrid);
+function setState(s) { state = s; $("#status").textContent = s === "idle" ? "" : s.toUpperCase(); }
 
-<section class="panel">
- <h2>◈ PERSONAL MEMORY</h2>
- <textarea id="notes" placeholder="Personal information for JARVIS to remember..."></textarea>
- <div class="actions">
-  <button onclick="saveNotes()">SAVE MEMORY</button>
-  <button class="secondary" onclick="clearNotes()">CLEAR</button>
- </div>
- <div class="small" id="noteStatus">Memory is stored locally in this browser.</div>
-</section>
+/* ============================ HUD (canvas) ============================ */
+const C = $("#hud"), g = C.getContext("2d");
+const P = { idle:{sp:.3,gl:.5,pu:0}, listening:{sp:.6,gl:1,pu:.4}, thinking:{sp:2.2,gl:.8,pu:.2}, speaking:{sp:.7,gl:1,pu:1}, searching:{sp:1.2,gl:.8,pu:.1}, error:{sp:.1,gl:.9,pu:0} };
+let W, H, D, t = 0, cur = { ...P.idle }, level = 0, analyser, buf;
+const parts = Array.from({ length: 70 }, () => ({ a: Math.random() * 6.28, r: 1.1 + Math.random() * .9, s: (Math.random() - .5) * .004 }));
+function fit() { D = devicePixelRatio || 1; W = C.width = innerWidth * D; H = C.height = innerHeight * D; }
+addEventListener("resize", fit); fit();
+function col(a) { const h = A.accent.replace("#", ""), n = parseInt(state === "error" ? "ff4040" : h, 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; }
+function arc(cx, cy, r, a0, len, w, al, glow) { g.beginPath(); g.arc(cx, cy, r, a0, a0 + len); g.lineWidth = w * D; g.strokeStyle = state === "error" ? col(al) : col(al); g.shadowBlur = glow * D; g.shadowColor = col(1); g.stroke(); }
+function frame() {
+  const k = reduce ? .15 : A.animation, T = P[state];
+  for (const x in T) cur[x] += (T[x] - cur[x]) * .05;           // smooth transitions
+  if (analyser && state === "listening") { analyser.getByteFrequencyData(buf); level += ((buf.reduce((a, b) => a + b) / buf.length / 90) - level) * .3; }
+  else if (state === "speaking") level += ((.4 + .4 * Math.sin(t * 9) * Math.sin(t * 3.7)) - level) * .2;
+  else level *= .9;
+  t += .016 * cur.sp * k;
+  const cx = W / 2, cy = H * .45, R = Math.min(W, H) * .11 * A.scale * (1 + level * .06 * cur.pu);
+  g.clearRect(0, 0, W, H); g.lineCap = "round";
+  g.fillStyle = col(.06 + .08 * cur.gl); g.beginPath(); g.arc(cx, cy, R * 1.9, 0, 6.28); g.shadowBlur = 0; g.fill();
+  arc(cx, cy, R, 0, 6.28, 7, .9, 30 * cur.gl + level * 30);                         // main ring
+  arc(cx, cy, R * .93, 0, 6.28, 2, .5 + .3 * cur.gl, 12);
+  arc(cx, cy, R * 1.12, 0, 6.28, 1, .55, 8);
+  arc(cx, cy, R * 1.25, t * 1.3, 1.9, 2.5, .95, 6); arc(cx, cy, R * 1.25, t * 1.3 + 3.4, .5, 2, .6, 4);   // sweeping arcs
+  arc(cx, cy, R * 1.45, -t * .8, 3.2, 1.2, .5, 4);
+  if (state === "thinking" || state === "searching") { arc(cx, cy, R * 1.7, t * 2.5, .8, 2, .8, 8); arc(cx, cy, R * 1.7, -t * 2.5 + 3, .8, 2, .8, 8); }
+  if (state === "searching") for (let i = 0; i < 3; i++) arc(cx, cy, R * (1.2 + ((t * .4 + i / 3) % 1) * 1.1), 0, 6.28, 1, .4 * (1 - ((t * .4 + i / 3) % 1)), 0);
+  g.shadowBlur = 0;
+  if (A.showTicks) for (let i = 0; i < 60; i++) { const a = i / 60 * 6.28 + t * .1, r0 = R * 1.62, r1 = r0 + (i % 5 ? 4 : 10) * D + level * 14 * D * (i % 2); g.strokeStyle = col(.45); g.lineWidth = D; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.stroke(); }
+  if (A.showParticles) { g.fillStyle = col(.7); for (const p of parts) { p.a += p.s * cur.sp * k; const r = R * p.r * 1.6; g.fillRect(cx + Math.cos(p.a) * r, cy + Math.sin(p.a) * r, 1.5 * D, 1.5 * D); } }
+  requestAnimationFrame(frame);
+}
+frame();
 
-<section class="panel">
- <h2>◈ TASK MANAGER</h2>
- <div class="controls">
-  <input id="taskInput" placeholder="New task...">
-  <button onclick="addTask()">+</button>
- </div>
- <div id="taskList"></div>
-</section>
+/* ============================ PANELS & CHAT ============================ */
+function panel(n, force) { document.querySelectorAll(".panel").forEach(p => p.classList.toggle("open", p.id === "p-" + n && (force ?? !p.classList.contains("open")))); document.querySelectorAll("#dock [data-panel]").forEach(b => b.classList.toggle("on", $("#p-" + b.dataset.panel).classList.contains("open"))); }
+document.querySelectorAll("#dock [data-panel]").forEach(b => b.onclick = () => panel(b.dataset.panel));
+function log(who, text) { const d = document.createElement("div"); d.className = "m " + who; d.textContent = text; $("#log").append(d); $("#log").scrollTop = 1e9; }
+$("#clear").onclick = clearChat; function clearChat() { history.length = 0; $("#log").innerHTML = ""; }
+function reply(text) { log("j", text); speak(text); }
 
-<section class="panel">
- <h2>◈ FOCUS TIMER</h2>
- <div class="small" style="text-align:center">CURRENT SESSION</div>
- <div class="timer" id="timer">25:00</div>
- <div class="actions" style="justify-content:center">
-  <button onclick="startTimer()">START</button>
-  <button class="secondary" onclick="pauseTimer()">PAUSE</button>
-  <button class="secondary" onclick="resetTimer()">RESET</button>
- </div>
-</section>
+/* ============================ VOICE ============================ */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec, listening = false;
+function speak(text) {
+  if (muted || !("speechSynthesis" in window)) return setState("idle");
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = I.lang;
+  const v = speechSynthesis.getVoices().find(v => I.voiceName && v.name.includes(I.voiceName)); if (v) u.voice = v;
+  u.onstart = () => setState("speaking"); u.onend = u.onerror = () => setState("idle"); speechSynthesis.speak(u);
+}
+async function startLevel() { try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }), ac = new AudioContext(); analyser = ac.createAnalyser(); ac.createMediaStreamSource(s).connect(analyser); buf = new Uint8Array(analyser.frequencyBinCount); } catch { analyser = null; } }
+$("#mic").onclick = () => {
+  if (!SR) return fail("Speech recognition isn't supported in this browser. Chrome, Edge or Safari work; Firefox does not. Text input still works.");
+  if (listening) return rec.stop(); speechSynthesis.cancel();
+  rec = new SR(); rec.lang = I.lang; rec.interimResults = false;
+  rec.onstart = () => { listening = true; setState("listening"); startLevel(); };
+  rec.onend = () => { listening = false; if (state === "listening") setState("idle"); };
+  rec.onerror = e => fail(e.error === "not-allowed" ? "Microphone permission was denied. Allow it in the browser's site settings." : "Voice input failed: " + e.error);
+  rec.onresult = e => handle(e.results[0][0].transcript);
+  rec.start();
+};
+$("#mute").onclick = () => { speechSynthesis.cancel(); muted = !muted; $("#mute").classList.toggle("on", muted); $("#mute").title = muted ? "Unmute" : "Mute / interrupt"; setState("idle"); };
+$("#cmd").onsubmit = e => { e.preventDefault(); const v = $("#txt").value.trim(); $("#txt").value = ""; if (v) handle(v); };
+function fail(msg) { setState("error"); log("j", msg); panel("chat", true); setTimeout(() => state === "error" && setState("idle"), 2500); }
 
-<section class="panel">
- <h2>◈ SYSTEM DIAGNOSTICS</h2>
- <div class="small" id="diagnostics">
-  Checking system capabilities...
- </div>
- <div class="actions">
-  <button class="secondary" onclick="checkGPU()">RUN DIAGNOSTICS</button>
- </div>
-</section>
+/* ============================ MUSIC ============================ */
+const M = CONFIG.music, au = new Audio(); let idx = -1, shuf = M.shuffle, rep = M.repeat; au.volume = M.volume; $("#vol").value = M.volume * 100;
+const lib = M.library;
+$("#lib").innerHTML = lib.length ? "" : `<p class="dim">No songs configured. Add entries to CONFIG.music.library.</p>`;
+lib.forEach((s, i) => { const b = document.createElement("button"); b.textContent = `${s.title} — ${s.artist}`; b.onclick = () => play(i); $("#lib").append(b); });
+function play(i) { if (!lib.length) return reply("Your music library is empty, " + I.userTitle + ". Add songs to CONFIG.music.library."); idx = (i + lib.length) % lib.length; const s = lib[idx]; au.src = s.file; au.play().catch(() => fail(`I couldn't play ${s.file}. Check the file path.`)); $("#title").textContent = s.title; $("#artist").textContent = s.artist; $("#art").src = s.art || ""; $("#art").style.visibility = s.art ? "visible" : "hidden"; }
+function nextSong(d = 1) { play(shuf ? Math.floor(Math.random() * lib.length) : idx + d); }
+au.onended = () => rep === "one" ? play(idx) : (rep === "off" && idx === lib.length - 1 ? 0 : nextSong());
+au.ontimeupdate = () => $("#seek").value = au.duration ? au.currentTime / au.duration * 1000 : 0;
+au.onplay = () => $("#pp").innerHTML = "&#10074;&#10074;"; au.onpause = () => $("#pp").innerHTML = "&#9654;";
+$("#seek").oninput = e => au.duration && (au.currentTime = e.target.value / 1000 * au.duration);
+$("#vol").oninput = e => au.volume = e.target.value / 100;
+$("#pp").onclick = () => idx < 0 ? play(0) : au.paused ? au.play() : au.pause();
+$("#next").onclick = () => nextSong(1); $("#prev").onclick = () => nextSong(-1);
+$("#shuf").onclick = () => { shuf = !shuf; $("#shuf").classList.toggle("on", shuf); }; $("#shuf").classList.toggle("on", shuf);
+$("#rep").onclick = () => { rep = { off: "all", all: "one", one: "off" }[rep]; $("#rep").textContent = "repeat: " + rep; }; $("#rep").textContent = "repeat: " + rep;
+function music(a) { ({ play: () => idx < 0 ? play(0) : au.play(), pause: () => au.pause(), next: () => nextSong(1), prev: () => nextSong(-1), shuffle: () => $("#shuf").click(), up: () => au.volume = Math.min(1, au.volume + .15), down: () => au.volume = Math.max(0, au.volume - .15) })[a](); $("#vol").value = au.volume * 100; }
 
-<section class="panel">
- <h2>◈ QUICK ACCESS</h2>
- <div class="actions">
-  <button onclick="window.open('https://google.com','_blank')">GOOGLE</button>
-  <button onclick="window.open('https://youtube.com','_blank')">YOUTUBE</button>
-  <button onclick="window.open('https://github.com','_blank')">GITHUB</button>
- </div>
-</section>
+/* ============================ SHORTCUTS ============================ */
+CONFIG.links.forEach(l => { const b = document.createElement("button"); b.textContent = l.name; b.onclick = () => window.open(l.url, "_blank", "noopener"); $("#linkList").append(b); });
 
-</div>
-<footer>J.A.R.V.I.S. V2 · LOCAL INTELLIGENCE SYSTEM</footer>
-</main>
-
-<script type="module">
-import { CreateMLCEngine } from
-"https://esm.run/@mlc-ai/web-llm";
-
-const MODEL = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
-const SYSTEM = `You are JARVIS, a sophisticated personal AI assistant.
-Address the user as Sir. Speak in a refined, polite British style.
-Be intelligent, calm, precise, helpful and occasionally witty.
-Keep answers conversational and reasonably concise.
-You are running locally on the user's device.
-You are an assistant, not the fictional movie character.`;
-
-let engine = null;
-let loading = false;
-let speechEnabled = true;
-let history = JSON.parse(localStorage.getItem("jarvisHistory") || "[]");
-
-const $ = id => document.getElementById(id);
-
-function status(text,color="#ffbd63"){
- $("systemStatus").textContent=text;
- $("systemStatus").style.color=color;
+/* ============================ RESEARCH ============================ */
+const S = CONFIG.integrations.search, esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+async function search(type, q) {
+  if (S.endpoint) { const r = await fetch(`${S.endpoint}?type=${type}&q=${encodeURIComponent(q)}`); if (!r.ok) throw Error("Search endpoint returned " + r.status); return (await r.json()).results || []; }
+  if (type === "news") throw Error("News needs a search endpoint (CONFIG.integrations.search.endpoint). See README.");
+  const w = type === "images" ? `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*`
+    : `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=extracts|info&exintro&explaintext&exchars=240&exlimit=max&inprop=url&format=json&origin=*`;
+  const j = await (await fetch(w)).json(), pg = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
+  return type === "images" ? pg.filter(p => p.imageinfo).map(p => ({ title: p.title.replace(/^File:/, ""), image: p.imageinfo[0].thumburl, url: p.imageinfo[0].descriptionurl, source: "Wikimedia Commons" }))
+    : pg.map(p => ({ title: p.title, snippet: p.extract, url: p.fullurl, source: "Wikipedia" }));
+}
+async function research(type, q) {
+  setState("searching"); panel("research", true);
+  try {
+    const r = await search(type, q);
+    $("#res").innerHTML = `<p class="dim">${esc(type)}: ${esc(q)}</p>` + (!r.length ? "<p>No results.</p>" : type === "images"
+      ? `<div class="imgs">${r.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.image)}" alt="${esc(x.title)}">${esc(x.source)}</a>`).join("")}</div>`
+      : r.map(x => `<a class="card" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b><br>${esc(x.snippet)}<br><small>${esc(x.source)} ${esc(x.date || "")}</small></a>`).join(""));
+    setState("idle"); return r;
+  } catch (e) { fail("Research failed: " + e.message); return null; }
 }
 
-function addMessage(text,type,save=true){
- const el=document.createElement("div");
- el.className="message "+type;
- el.textContent=text;
- $("messages").appendChild(el);
- $("messages").scrollTop=$("messages").scrollHeight;
- if(save){
-  history.push({role:type==="user"?"user":"assistant",content:text});
-  history=history.slice(-20);
-  localStorage.setItem("jarvisHistory",JSON.stringify(history));
- }
-}
-
-function renderHistory(){
- $("messages").innerHTML="";
- if(!history.length){
-  addMessage("Good day, Sir. JARVIS is ready. Initialize my AI brain to begin.", "jarvis",false);
-  return;
- }
- history.forEach(m=>addMessage(m.content,m.role==="user"?"user":"jarvis",false));
-}
-renderHistory();
-
-// CLOCK
-function clock(){
- const d=new Date();
- $("clock").textContent=d.toLocaleTimeString("en-US",{hour12:false});
- $("date").textContent=d.toLocaleDateString("en-US",{
-  weekday:"long",year:"numeric",month:"long",day:"numeric"
- });
- const h=d.getHours();
- $("greeting").textContent=h<12?"Good morning, Sir.":h<18?"Good afternoon, Sir.":"Good evening, Sir.";
-}
-clock();
-setInterval(clock,1000);
-
-// GPU CHECK
-async function checkGPU(){
- const gpu=navigator.gpu;
- if(!gpu){
-  $("diagnostics").textContent="WebGPU unavailable. Local AI cannot initialize in this browser.";
-  return;
- }
- try{
-  const adapter=await gpu.requestAdapter();
-  if(!adapter){
-   $("diagnostics").textContent="No compatible GPU adapter found.";
-   return;
+/* ============================ AI ============================ */
+async function ask(text) {
+  history.push({ role: "user", content: text }); setState("thinking");
+  const ep = CONFIG.integrations.ai.endpoint; let out;
+  if (!ep) {  // honest fallback: no AI configured
+    const m = text.match(/(?:tell me about|who is|what is|what are)\s+(.+?)\??$/i);
+    if (m) { const r = await research("articles", m[1]); if (r?.[0]) return done(r[0].snippet); }
+    return done(`No AI backend is configured, ${I.userTitle}, so I can only run commands and Wikipedia lookups. See the README to connect a model.`);
   }
-  $("diagnostics").textContent=
-   "WebGPU available. Your browser has a compatible graphics adapter. Local AI may be available.";
- }catch(e){
-  $("diagnostics").textContent="GPU check failed: "+e.message;
- }
+  try { const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system: fill(I.personality), messages: history.slice(-20) }) });
+    if (!r.ok) throw Error("AI endpoint returned " + r.status); out = (await r.json()).reply; } catch (e) { return fail("AI request failed: " + e.message); }
+  done(out);
+  function done(x) { history.push({ role: "assistant", content: x }); reply(x); }
 }
 
-// LOAD LOCAL MODEL
-async function loadAI(){
- if(engine || loading)return;
- loading=true;
- $("loadBtn").disabled=true;
- $("modelStatus").textContent="INITIALIZING...";
- $("modelInfo").textContent="Connecting to model files... This may take a while.";
- status("LOADING AI");
-
- try{
-  if(!navigator.gpu){
-   throw new Error("WebGPU is unavailable. Try the latest Safari and check browser restrictions.");
+/* ============================ COMMAND ROUTER ============================ */
+const has = (t, list) => list.some(a => t.includes(a.toLowerCase()));
+async function handle(raw) {
+  log("u", raw); let t = raw.toLowerCase().replace(/[.?!,]/g, "").trim();
+  for (const w of I.wakePhrases) if (t.startsWith(w)) { t = t.slice(w.length).trim(); break; }
+  for (const l of CONFIG.links) if (has(t, l.aliases)) { window.open(l.url, "_blank", "noopener"); return reply(`Opening ${l.name}.`); }
+  for (const c of CONFIG.commands) if (has(t, c.say)) {
+    if (c.action === "panel") panel(c.arg, true); else if (c.action === "music") music(c.arg); else if (c.action === "open") window.open(c.arg, "_blank", "noopener");
+    else if (c.action === "theme") { A.accent = c.arg.accent || A.accent; rs.setProperty("--a", A.accent); } else if (c.action === "mic") $("#mic").click(); else if (c.action === "clear") clearChat();
+    return reply("Done.");
   }
-
-  const adapter=await navigator.gpu.requestAdapter();
-  if(!adapter)throw new Error("No compatible GPU adapter found.");
-
-  engine=await CreateMLCEngine(MODEL,{
-   initProgressCallback:(report)=>{
-    const p=Math.round((report.progress||0)*100);
-    $("modelPercent").textContent=p+"%";
-    $("progressBar").style.width=p+"%";
-    $("modelInfo").textContent=report.text||"Downloading and initializing model...";
-   }
-  });
-
-  $("modelStatus").textContent="AI BRAIN ONLINE";
-  $("modelPercent").textContent="100%";
-  $("progressBar").style.width="100%";
-  $("modelInfo").textContent="Local model loaded successfully. Conversations are processed on this device.";
-  $("loadBtn").textContent="AI INITIALIZED";
-  status("ALL SYSTEMS ONLINE","#62e6b2");
-
-  if(!history.length){
-   addMessage("Systems online, Sir. My local intelligence is now operational. How may I assist you?", "jarvis");
-  }
- }catch(error){
-  engine=null;
-  $("modelStatus").textContent="INITIALIZATION FAILED";
-  $("modelInfo").textContent=error.message;
-  $("loadBtn").disabled=false;
-  $("loadBtn").textContent="RETRY INITIALIZATION";
-  status("AI UNAVAILABLE");
- }finally{
-  loading=false;
- }
+  for (const s of lib) if (has(t, s.aliases || []) || t === "play " + s.title.toLowerCase()) return play(lib.indexOf(s)), reply(`Playing ${s.title}.`);
+  let m;
+  if ((m = t.match(/^(?:play|put on)\s+(.+)/)) && !/music/.test(m[1])) { const i = lib.findIndex(s => s.title.toLowerCase().includes(m[1]) || s.artist.toLowerCase().includes(m[1])); if (i >= 0) return play(i), reply(`Playing ${lib[i].title}.`); return reply(`I couldn't find "${m[1]}" in your library, ${I.userTitle}.`); }
+  const mc = [[/^(pause|stop)( the)?( music)?$/, "pause"], [/^(resume|continue)/, "play"], [/\b(skip|next)\b/, "next"], [/\b(previous|go back)\b/, "prev"], [/(volume|turn it) (down)|quieter/, "down"], [/(volume|turn it) (up)|louder/, "up"], [/shuffle/, "shuffle"]];
+  for (const [r, a] of mc) if (r.test(t)) return music(a), reply("Very well.");
+  if (/clear (the )?(conversation|chat)/.test(t)) return clearChat();
+  if ((m = t.match(/(?:pictures?|images?|photos?) of (.+)/))) { const r = await research("images", m[1]); return r && reply(r.length ? `Here are ${r.length} images of ${m[1]}.` : "I found no images."); }
+  if (/\bnews\b|happened (in the world )?today/.test(t)) { const r = await research("news", t.replace(/.*news (about|on)?/, "") || "top headlines"); return r && reply(r.length ? "Here are the latest articles." : "No articles found."); }
+  if ((m = t.match(/(?:find|search for)(?: an?)? (?:article|articles) (?:about|on) (.+)/))) { const r = await research("articles", m[1]); return r && reply("Here is what I found."); }
+  ask(raw);
 }
-
-// CHAT
-async function sendMessage(){
- const input=$("command");
- const text=input.value.trim();
- if(!text)return;
-
- if(!engine){
-  addMessage(text,"user");
-  input.value="";
-  addMessage("My local AI brain is not initialized yet, Sir. Please initialize it above.","jarvis");
-  return;
- }
-
- input.value="";
- addMessage(text,"user");
- $("sendBtn").disabled=true;
-
- try{
-const messages = [
-    {
-        role: "system",
-        content: "You are ARISTOTLE, an intelligent personal AI assistant. You are sophisticated, calm, precise, and helpful. Address the user as Sir."
-    },
-    ...history.slice(0, -1),
-    { role: "user", content: text }
-];
-
-  const result=await engine.chat.completions.create({
-   messages,
-   temperature:0.7,
-   max_tokens:250
-  });
-
-  const reply=result.choices[0].message.content.trim();
-  addMessage(reply,"jarvis");
-  speak(reply);
- }catch(error){
-  addMessage("I encountered an error processing that request: "+error.message,"jarvis");
- }finally{
-  $("sendBtn").disabled=false;
- }
-}
-
-$("command").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
-});
-
-function clearChat(){
- history=[];
- localStorage.removeItem("jarvisHistory");
- $("messages").innerHTML="";
- addMessage("Conversation cleared, Sir. Ready for a fresh start.","jarvis");
-}
-
-// VOICE OUTPUT
-function speak(text){
- if(!speechEnabled || !("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);
- u.lang="en-GB";
- u.rate=0.9;
- u.pitch=0.85;
- speechSynthesis.speak(u);
-}
-
-function toggleSpeech(){
- speechEnabled=!speechEnabled;
- $("speechBtn").textContent="VOICE: "+(speechEnabled?"ON":"OFF");
- if(!speechEnabled && window.speechSynthesis)speechSynthesis.cancel();
-}
-
-// VOICE INPUT
-function listen(){
- const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Recognition){
-  addMessage("Voice recognition is not supported by this browser. Text chat remains available.","jarvis",false);
-  return;
- }
- const recognition=new Recognition();
- recognition.lang="en-GB";
- recognition.interimResults=false;
- recognition.onstart=()=>status("LISTENING","#62e6b2");
- recognition.onresult=e=>{
-  $("command").value=e.results[0][0].transcript;
-  sendMessage();
- };
- recognition.onerror=()=>status(engine?"ALL SYSTEMS ONLINE":"AI UNAVAILABLE");
- recognition.onend=()=>status(engine?"ALL SYSTEMS ONLINE":"AI UNAVAILABLE");
- recognition.start();
-}
-
-// MEMORY
-$("notes").value=localStorage.getItem("jarvisNotes")||"";
-
-function saveNotes(){
- localStorage.setItem("jarvisNotes",$("notes").value);
- $("noteStatus").textContent="Memory saved successfully.";
-}
-
-function clearNotes(){
- $("notes").value="";
- localStorage.removeItem("jarvisNotes");
- $("noteStatus").textContent="Memory cleared.";
-}
-
-// TASKS
-let tasks=JSON.parse(localStorage.getItem("jarvisTasks")||"[]");
-
-function saveTasks(){
- localStorage.setItem("jarvisTasks",JSON.stringify(tasks));
- renderTasks();
-}
-
-function addTask(){
- const input=$("taskInput");
- if(!input.value.trim())return;
- tasks.push({text:input.value.trim(),done:false});
- input.value="";
- saveTasks();
-}
-
-function renderTasks(){
- $("taskList").innerHTML="";
- tasks.forEach((task,i)=>{
-  const row=document.createElement("div");
-  row.className="taskrow"+(task.done?" done":"");
-  const check=document.createElement("input");
-  check.type="checkbox";
-  check.checked=task.done;
-  check.style.width="18px";
-  check.addEventListener("change",()=>{
-   tasks[i].done=check.checked;
-   saveTasks();
-  });
-  const span=document.createElement("span");
-  span.textContent=task.text;
-  const remove=document.createElement("button");
-  remove.textContent="×";
-  remove.className="secondary";
-  remove.onclick=()=>{tasks.splice(i,1);saveTasks()};
-  row.append(check,span,remove);
-  $("taskList").appendChild(row);
- });
-}
-renderTasks();
-
-$("taskInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")addTask();
-});
-
-// FOCUS TIMER
-let remaining=1500;
-let interval=null;
-
-function renderTimer(){
- $("timer").textContent=
-  String(Math.floor(remaining/60)).padStart(2,"0")+":"+
-  String(remaining%60).padStart(2,"0");
-}
-
-function startTimer(){
- if(interval)return;
- if(remaining<=0)remaining=1500;
- interval=setInterval(()=>{
-  remaining--;
-  renderTimer();
-  if(remaining<=0){
-   pauseTimer();
-   speak("Your focus session is complete, Sir.");
-   alert("Focus session complete, Sir.");
-  }
- },1000);
-}
-
-function pauseTimer(){
- clearInterval(interval);
- interval=null;
-}
-
-function resetTimer(){
- pauseTimer();
- remaining=1500;
- renderTimer();
-}
-
-renderTimer();
-
-window.loadAI=loadAI;
-window.checkGPU=checkGPU;
-window.sendMessage=sendMessage;
-window.clearChat=clearChat;
-window.listen=listen;
-window.toggleSpeech=toggleSpeech;
-window.saveNotes=saveNotes;
-window.clearNotes=clearNotes;
-window.addTask=addTask;
-window.startTimer=startTimer;
-window.pauseTimer=pauseTimer;
-window.resetTimer=resetTimer;
-
-checkGPU();
-</script>
-</body>
-</html>
+setTimeout(() => { const g = fill(I.greeting); log("j", g); }, 300);
+</script></body></html>
